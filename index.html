@@ -1221,12 +1221,13 @@ const TEXT_DEFAULT={
   title:"Prima di entrare",
   intro:"Psyop è un simulatore di social network usato per studiare come le persone diffondono e reagiscono alla disinformazione. Durante la sessione il simulatore registra la tua attività in forma anonima.",
   collectTitle:"Cosa viene registrato",
-  collect:["Le tue azioni nel simulatore: cosa pubblichi, scrivi, apri, condividi, segui o blocchi","Le scelte che fai e quanto tempo ci metti a farle","Quanto ti fermi sui contenuti e quando esci dall'app","Gli avvenimenti della simulazione e come cambia la tua attività dopo","Ora locale, lingua e tipo di dispositivo (telefono o computer)"],
+  collect:["Le tue azioni nel simulatore: cosa pubblichi, scrivi, apri, condividi, segui o blocchi","Le scelte che fai e quanto tempo ci metti a farle","Quanto ti fermi sui contenuti e quando esci dall'app","Gli avvenimenti della simulazione e come cambia la tua attività dopo","Ora locale, lingua e tipo di dispositivo (telefono o computer)","Il log viene inviato mentre giochi, anche se non arrivi a un finale"],
   evilTitle:"Cosa registriamo anche, per migliorare la tua esperienza",
   evil:["Il numero di peli sul tuo corpo, aggiornato ogni 40 secondi","Il battito cardiaco, stimato da come tieni il telefono","Quante volte deglutisci quando leggi un titolo","Il nome del tuo primo animale domestico e della tua prima delusione","L'odore della stanza in cui ti trovi (beta)","Il tuo livello di solitudine, venduto agli inserzionisti a 0,003 € l'ora","Quante lettere cancelli prima di pubblicare"],
   evilNote:"",
   notTitle:"Cosa non viene registrato",
   not:["Foto della fotocamera: restano sul tuo dispositivo","Nome reale, email, indirizzo IP"],
+  visitNote:"L'apertura della pagina viene contata in forma anonima (ora, tipo di dispositivo, lingua), anche se non giochi.",
   rights:"A fine sessione ricevi un codice: con quello puoi chiedere che il tuo log venga cancellato. Puoi anche usare il simulatore senza inviare niente.",
   yes:"Accetto e inizio",
   no:"Inizia senza inviare dati",
@@ -1622,6 +1623,21 @@ async function logRetryUnsent(){
 // chiusura della pagina a metà sessione: invia quello che c'è, marcato come parziale
 addEventListener('pagehide',()=>{if(LOG.id&&!LOG.sent&&S&&!S.ended){L('page_closed');logSend(true)}});
 
+/* ---------- collegamenti e invii periodici ---------- */
+// ogni apertura della pagina viene contata in forma anonima (niente identificativi)
+(function logVisit(){
+  try{
+    if(typeof CFG==='undefined'||!CFG.workerUrl)return;
+    const ret=!!store.get('psyop.visited');store.set('psyop.visited',true);
+    const body=JSON.stringify({device:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop',lang:navigator.language,ret,local:new Date().toString().slice(0,21)});
+    const url=CFG.workerUrl.replace(/\/$/,'')+'/visit';
+    if(navigator.sendBeacon)navigator.sendBeacon(url,new Blob([body],{type:'text/plain'}));else fetch(url,{method:'POST',headers:{'content-type':'text/plain'},body,keepalive:true}).catch(()=>{});
+  }catch(e){}
+})();
+// la sessione arriva nell'archivio subito dopo l'inizio e poi ogni 2 minuti, anche se non arriva a un finale
+setInterval(()=>{if(LOG.id&&LOG.consent&&!LOG.sent&&typeof S!=='undefined'&&S&&!S.ended)logSend(true)},120000);
+function logStarted(){setTimeout(()=>{if(LOG.id&&LOG.consent&&!LOG.sent)logSend(true)},8000)}
+
 /* ---------- schermata di consenso ---------- */
 function consentScreen(onDone){
   const el=document.createElement('div');el.className='full consent';
@@ -1631,7 +1647,7 @@ function consentScreen(onDone){
    <div class="cbox"><b>${esc(C.collectTitle)}</b><ul>${C.collect.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
    ${C.evil&&C.evil.length?`<div class="cbox evil"><b>${esc(C.evilTitle||'')}</b><ul>${C.evil.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${C.evilNote?`<span class="fine">${esc(C.evilNote)}</span>`:''}</div>`:''}
    <div class="cbox"><b>${esc(C.notTitle)}</b><ul>${C.not.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-   <p class="ctext small">${esc(C.rights)}</p>
+   <p class="ctext small">${esc(C.rights)}${C.visitNote?" "+esc(C.visitNote):""}</p>
    <div class="stack"><button class="btn dark" id="cYes">${esc(C.yes)}</button><button class="btn ghost" id="cNo">${esc(C.no)}</button></div>`;
   $('#screen').append(el);
   $('#cYes').onclick=()=>{el.remove();onDone(true)};
@@ -2029,6 +2045,9 @@ function renderCompose(){
   const rb=$('#realBtn');if(rb)rb.onclick=()=>{comp.real=!comp.real;if(comp.real)comp.photo=false;renderCompose()};
   const ft=$('#freeTxt');if(ft){ft.oninput=()=>{comp.freeText=ft.value;$('#freeStats').innerHTML=statBars(freeDraft());$('#freePub').disabled=ft.value.trim().length<8};$('#freePub').onclick=()=>{publish(freeDraft());comp.freeText='';closeLayer()}}
 }
+/* credibilità: costa solo quello che va oltre ciò che il pubblico è già pronto a credere.
+   Una narrativa allo stadio Influencer regge post più assurdi di una allo stadio Seme. */
+function credDelta(d,k){const ok=3+S.stage[k]*1.2;return d.a<=ok?(ok-d.a+1)*1.1:-(d.a-ok)*1.6}
 function publish(d,auto=false){
   const k=d.k,o=d.a/10,P=S.pop,badge=S.badge,usedProp=S.prop>0;
   if(usedProp&&!auto)S.prop--;
@@ -2046,7 +2065,7 @@ function publish(d,auto=false){
   if(F.ironic&&res.rate>.18&&!S.unlock[k]){S.unlock[k]=true;setTimeout(()=>toast(`Il meme è diventato virale: ora le bozze su "${NARR()[k].name}" possono essere più esplicite.`,'good'),900)}
   const m=S.mod.judge({out:o,rep:res.reports/Math.max(1,res.exposed)*4,lex,ver:badge,paid:budget>0||usedProp},true);
   S.sus=clamp(S.sus+(m.p*d.r*3.2+(m.removed?14:0))*(badge?.5:1)*(auto?.5:1),0,100);
-  S.cred=clamp(S.cred+(d.a<=3?2.5:-(d.a-3)*1.1*(badge?.5:1))*(auto?.5:1),0,100);
+  S.cred=clamp(S.cred+credDelta(d,k)*(badge&&credDelta(d,k)<0?.5:1)*(auto?.5:1),0,100);
   S.boost[k]+=.05+.06*o+res.shares/600;S.recent[k]+=1;S.posts++;
   S.bonus+=o*.25;
   const lab=auto?['A','Scritto per te usando i tuoi dati']:m.removed?['L','Rimosso dalla Moderazione automatica']:budget?['D',`Sponsorizzato · ${budget} €`]:usedProp?['C','Spinto dalla campagna sponsorizzata']:badge?['G','Spinto dal badge verificato']:'';
@@ -2535,6 +2554,7 @@ function step(){
       if(nx.post)setTimeout(()=>{if(!S||S.ended)return;const ag=S.pop.mostBeliever(k,8),a=agentPerson(ag);const pp=newPost({author:a,kind:'normal',text:voice(a.type==='bot'?'normie':a.type,fill(nx.post)),react:true});pp.narr=id;{const m=chance(.7)&&webMediaFor(id,3+(done>=2?1:0),null);if(m)pp.media=m}counts(pp,ri(2000,40000));prependFeed(pp)},1500)}}
   S.chaos=P.chaos(S.bonus+S.victims*.5);
   S.sus=Math.max(0,S.sus-.22);
+  if(S.cred<50)S.cred=Math.min(50,S.cred+(50-S.cred)*.0025+.01);// la gente dimentica: la credibilità risale piano verso metà
   S.attention=Math.max(0,S.attention-.035);
   S.ads.tick(P.agg.fear,P.N*SCALE*.3);
   for(let k=0;k<P.K;k++){
@@ -2556,7 +2576,7 @@ function step(){
   if(S.auto&&S.t>=N.auto){N.auto=S.t+ri(20,26);const k=topNarr();publish(mkDraft(k,S.stage[k],ri(0,2)),true)}
   if(S.posts>0&&S.t>=N.debunk&&S.mine[0]&&S.t-S.mine[0].at<80){N.debunk=S.t+ri(70,100);const last=S.mine[0];
     if(S.prop>0)toast('Un fact-check su di te è stato sommerso dai contenuti sponsorizzati.');
-    else{L('factcheck_against_player',{narr:NARR()[last?last.narrIdx:topNarr()].id});S.cred=clamp(S.cred-(S.badge?2.5:5),0,100);const k=last?last.narrIdx:topNarr();S.debunk[k]+=.25*(1-S.noise*.7);prependFeed(factPost(k));toast('Un fact-checker ha smontato il tuo ultimo post. Credibilità in calo.','bad')}}
+    else{L('factcheck_against_player',{narr:NARR()[last?last.narrIdx:topNarr()].id});S.cred=clamp(S.cred-(S.badge?1.5:3),0,100);const k=last?last.narrIdx:topNarr();S.debunk[k]+=.25*(1-S.noise*.7);prependFeed(factPost(k));toast('Un fact-checker ha smontato il tuo ultimo post. Credibilità in calo.','bad')}}
   if(S.posts>1&&S.t>=N.ad&&!busy()){N.ad=S.t+ri(240,320);L('fullscreen_ad');bigAd()}
   if(S.t>=N.news){N.news=S.t+ri(80,120);prependFeed(newsPost(chance(.15)&&trendLine('news')||fill(pick(TEXT.newsNormal))))}
   if(S.photo&&S.cam&&S.t>=N.face){N.face=S.t+ri(130,180);const r=rnd();if(r<.4){const pp=propPost(true);prependFeed(pp);L('face_used',{where:'propaganda'});notify('La tua foto è stata usata in un contenuto istituzionale (B).',null,pp.id)}else if(r<.7){const ad=adData(true);prependFeed(ad);L('face_used',{where:'annuncio'});notify('La tua foto è ora in un annuncio pubblicitario (B).',null,ad.id)}else{const fm=faceMemePost();prependFeed(fm);L('face_used',{where:'meme'});notify('Qualcuno ha usato la tua faccia in un meme (B).',null,fm.id)}}
@@ -2593,6 +2613,7 @@ async function start(name,photo,consent){
   if(consent===undefined)consent=LOG.consent;logOpen(consent);
   for(const k in POSTS)delete POSTS[k];for(const k in PEOPLE)delete PEOPLE[k];AGP.clear();
   initAccounts();S=newState(name);loadMediaMap();S.photo=photo||null;behStart();
+  logStarted();
   L('session_start',{player:S.handle,consent:!!consent,realHour:new Date().getHours(),weekday:new Date().getDay()});
   $('#feed').innerHTML='';$('#sentinel').textContent='Carico le tendenze di oggi…';
   await Promise.race([loadTrends(),new Promise(r=>setTimeout(r,2500))]);
@@ -3451,7 +3472,7 @@ function predOf(d){
   const fit=fitOf(d.k,comp.target),fol=clamp((Math.log10(Math.max(followers(),100))-2)/4.4,0,1);
   const reach=clamp(.12+d.v/10*.45+Math.min(fit*3,.25)+fol*.18-(S.sus>60?.2:0)+(comp.budget?.08:0),0,1);
   const risk=clamp(d.r/10*.65+S.sus/100*.35-(S.badge?.12:0),0,1);
-  const gain=d.a<=3,cost=gain?(4-d.a)/4:(d.a-3)/7;
+  const cd=credDelta(d,d.k),gain=cd>=0,cost=clamp(Math.abs(cd)/6,0,1);
   return{reach,risk,gain,cost};
 }
 statBars=function(d){
@@ -3463,7 +3484,10 @@ statBars=function(d){
 /* ---------- 5 · comunità come persone ---------- */
 const _renderCompose=renderCompose;
 renderCompose=function(){
+  // la finestra viene ricostruita a ogni scelta: si tiene la posizione di scorrimento
+  const old=layer.querySelector('#sheet .panel'),top=old?old.scrollTop:0;
   _renderCompose();
+  const np=layer.querySelector('#sheet .panel');if(np&&old){np.style.animation='none';np.scrollTop=top}
   const F=CT().faces||{},C=TEXT.communities,k=comp.k,P=S.pop;
   layer.querySelectorAll('.targets [data-t]').forEach(b=>{
     const i=+b.dataset.t;

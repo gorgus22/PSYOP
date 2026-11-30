@@ -140,8 +140,10 @@ tbody tr.click:hover td{background:var(--bg)}
 
   <section class="card" id="list" hidden>
     <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Sessioni</h2><button class="btn" id="aggBtn">Media di tutte le sessioni</button><input type="search" id="find" placeholder="Cerca per codice o nome" aria-label="Cerca sessioni" style="max-width:280px"></div>
-    <div class="tablebox"><table><thead><tr><th>Inizio</th><th>Codice</th><th>Giocatore</th><th>Durata</th><th>Finale</th><th>Eventi</th><th>Dispositivo</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tablebox"><table><thead><tr><th>Inizio</th><th>Codice</th><th>Giocatore</th><th>Durata</th><th>Stato</th><th>Post</th><th>Eventi</th><th>Dispositivo</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
+
+  <section class="card" id="visits" hidden></section>
 
   <div id="report"></div>
 </main>
@@ -568,7 +570,7 @@ const TEXT_DEFAULT={
  },
   forum:{
    _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale e così come sono, insulti e minacce compresi (nel log sono segnalati). Vengono scartati solo i post con dati personali."],
-   boards:["pol","x","news","sci","ck","tv"],
+   boards:["pol","x","tv","his","k","int","news","sci"],
    keywords:{
     cantina:["pizzagate","pizza basement","comet ping pong","cheese pizza"],
     collaboratore:["seth rich","arkancide","suicided","clinton body count"],
@@ -655,12 +657,13 @@ const TEXT_DEFAULT={
   title:"Prima di entrare",
   intro:"Psyop è un simulatore di social network usato per studiare come le persone diffondono e reagiscono alla disinformazione. Durante la sessione il simulatore registra la tua attività in forma anonima.",
   collectTitle:"Cosa viene registrato",
-  collect:["Le tue azioni nel simulatore: cosa pubblichi, scrivi, apri, condividi, segui o blocchi","Le scelte che fai e quanto tempo ci metti a farle","Quanto ti fermi sui contenuti e quando esci dall'app","Gli avvenimenti della simulazione e come cambia la tua attività dopo","Ora locale, lingua e tipo di dispositivo (telefono o computer)"],
+  collect:["Le tue azioni nel simulatore: cosa pubblichi, scrivi, apri, condividi, segui o blocchi","Le scelte che fai e quanto tempo ci metti a farle","Quanto ti fermi sui contenuti e quando esci dall'app","Gli avvenimenti della simulazione e come cambia la tua attività dopo","Ora locale, lingua e tipo di dispositivo (telefono o computer)","Il log viene inviato mentre giochi, anche se non arrivi a un finale"],
   evilTitle:"Cosa registriamo anche, per migliorare la tua esperienza",
   evil:["Il numero di peli sul tuo corpo, aggiornato ogni 40 secondi","Il battito cardiaco, stimato da come tieni il telefono","Quante volte deglutisci quando leggi un titolo","Il nome del tuo primo animale domestico e della tua prima delusione","L'odore della stanza in cui ti trovi (beta)","Il tuo livello di solitudine, venduto agli inserzionisti a 0,003 € l'ora","Quante lettere cancelli prima di pubblicare"],
   evilNote:"",
   notTitle:"Cosa non viene registrato",
   not:["Foto della fotocamera: restano sul tuo dispositivo","Nome reale, email, indirizzo IP"],
+  visitNote:"L'apertura della pagina viene contata in forma anonima (ora, tipo di dispositivo, lingua), anche se non giochi.",
   rights:"A fine sessione ricevi un codice: con quello puoi chiedere che il tuo log venga cancellato. Puoi anche usare il simulatore senza inviare niente.",
   yes:"Accetto e inizio",
   no:"Inizia senza inviare dati",
@@ -1105,10 +1108,17 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 
 /* ---------- elenco e collegamento ---------- */
 function msg(t,cls){const m=$('#cmsg');m.textContent=t;m.className='msg '+(cls||'')}
+/* stato: finita (con il finale), in corso (aggiornata negli ultimi 3 minuti), interrotta */
+function statusPill(x){
+  if(x.ending)return `<span class="pill good">${esc(TEXT.ends[x.ending]?TEXT.ends[x.ending].h:x.ending)}</span>`;
+  const up=x.updated?Date.now()-new Date(x.updated).getTime():Infinity;
+  if(up<180000)return '<span class="pill warn">● in corso</span>';
+  return `<span class="pill">interrotta${x.updated?' · '+new Date(x.updated).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):''}</span>`;
+}
 function renderList(){
   const f=($('#find').value||'').trim().toLowerCase();
   const rows=A.list.filter(x=>!f||String(x.code).toLowerCase().includes(f)||String(x.player||'').toLowerCase().includes(f));
-  $('#rows').innerHTML=rows.map(x=>`<tr class="click ${A.log&&A.log.id===x.id?'sel':''}" data-id="${esc(x.id)}" tabindex="0"><td class="num">${x.started?new Date(x.started).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):''}</td><td class="num">${esc(x.code||'')}</td><td>@${esc(x.player||'')}</td><td class="num">${x.durationMs?mmss(x.durationMs):''}</td><td>${x.ending?`<span class="pill">${esc(TEXT.ends[x.ending]?TEXT.ends[x.ending].h:x.ending)}</span>`:x.partial?'<span class="pill warn">interrotta</span>':''}</td><td class="num">${x.events||''}</td><td>${esc(x.device||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Nessuna sessione.</td></tr>';
+  $('#rows').innerHTML=rows.map(x=>`<tr class="click ${A.log&&A.log.id===x.id?'sel':''}" data-id="${esc(x.id)}" tabindex="0"><td class="num">${x.started?new Date(x.started).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):''}</td><td class="num">${esc(x.code||'')}</td><td>@${esc(x.player||'')}</td><td class="num">${x.durationMs?mmss(x.durationMs):''}</td><td>${statusPill(x)}</td><td class="num">${x.posts!=null?x.posts:''}</td><td class="num">${x.events||''}</td><td>${esc(x.device||'')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">Nessuna sessione.</td></tr>';
   $$('#rows tr.click').forEach(tr=>{const go=()=>openRemote(tr.dataset.id);tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 async function openRemote(id){
@@ -1125,7 +1135,8 @@ $('#load').onclick=async()=>{
   catch(e){msg('Il browser non riesce a contattare il Worker. Controlla che l\'indirizzo sia giusto (senza /logs in fondo) e, se nel Worker hai impostato ALLOWED_ORIGIN, che sia https://gorgus22.github.io oppure toglilo.','err');return}
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok){msg((j&&j.error)||('Il Worker ha risposto con un errore '+r.status+'.'),'err');return}
-  A.list=Array.isArray(j)?j:[];$('#list').hidden=false;renderList();
+  A.list=Array.isArray(j)?j:[];$('#list').hidden=false;renderList();loadVisits();
+  clearInterval(A.refresh);A.refresh=setInterval(refreshList,60000);// aggiorna da solo le sessioni in corso
   msg(A.list.length?`${A.list.length} sessioni nell'archivio.`:'Collegato, ma l\'archivio è vuoto. Una sessione arriva solo se il giocatore accetta il consenso e la partita raggiunge un finale (o la pagina viene chiusa).',A.list.length?'ok':'');
 };
 $('#find').oninput=renderList;
@@ -1227,6 +1238,38 @@ function renderAggregate(logs){
       rows.push([x.lg.code,x.lg.meta&&x.lg.meta.player,x.lg.meta&&x.lg.meta.device,Math.round(x.R.last/1000),x.R.end?x.R.end.ending:'',ps.length,num(avg(ps.map(p=>p.absurd))),num((avg(ps.map(p=>p.hesitationMs).filter(v=>v!=null))||0)/1000),ps.reduce((a,p)=>a+(p.moreExtreme||0),0),Math.round((x.R.scrollMs||0)/1000),num((avg(an.map(e=>e.latencyMs))||0)/1000),rs.filter(e=>e.ignored).length,x.D?x.D.arch:''])}
     download('psyop-tutte-le-sessioni.csv','﻿'+rows.map(r=>r.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv');
   };
+}
+
+/* ---------- aggiornamento automatico e collegamenti ---------- */
+async function refreshList(){
+  try{const r=await fetch(`${A.url}/logs`,{headers:{Authorization:'Bearer '+A.key}});if(!r.ok)return;const j=await r.json();if(Array.isArray(j)){A.list=j;renderList()}}catch(e){}
+  loadVisits();
+}
+async function loadVisits(){
+  let v=[];try{const r=await fetch(`${A.url}/visits`,{headers:{Authorization:'Bearer '+A.key}});if(!r.ok)return;v=await r.json()}catch(e){return}
+  if(!Array.isArray(v))return;
+  const box=$('#visits');box.hidden=false;
+  const day=t=>new Date(t).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d)}
+  const per=days.map(d=>{const a=d.getTime(),b=a+864e5;const vs=v.filter(x=>{const t=new Date(x.t).getTime();return t>=a&&t<b});const ss=A.list.filter(x=>{const t=new Date(x.started).getTime();return t>=a&&t<b});return{d,v:vs.length,s:ss.length}});
+  const mx=Math.max(1,...per.map(p=>p.v));
+  const today=per[per.length-1],mob=v.filter(x=>x.device==='mobile').length,ret=v.filter(x=>x.ret).length;
+  const conv=v.length?Math.round(A.list.length/v.length*100):0;
+  box.innerHTML=`<h2>Collegamenti</h2><p class="hint" style="margin:0 0 10px">Ogni apertura della pagina, anche senza giocare. Anonima: ora, dispositivo, lingua. Ultimi 90 giorni.</p>
+   <div class="kpis">
+    <div class="kpi"><b class="num">${v.length}</b><small>Aperture totali</small></div>
+    <div class="kpi"><b class="num">${today.v}</b><small>Oggi (${today.s} sessioni)</small></div>
+    <div class="kpi"><b class="num">${conv}%</b><small>Aperture che diventano una sessione registrata</small></div>
+    <div class="kpi"><b class="num">${v.length?Math.round(mob/v.length*100):0}%</b><small>Da telefono</small></div>
+    <div class="kpi"><b class="num">${v.length?Math.round(ret/v.length*100):0}%</b><small>Di chi era già venuto</small></div>
+    <div class="kpi"><b class="num">${v[0]?new Date(v[0].t).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'}):'—'}</b><small>Ultimo collegamento</small></div>
+   </div>
+   <h3>Ultimi 14 giorni</h3>
+   <div class="bars">${per.map(p=>`<div class="b"><span>${esc(day(p.d))}</span><span class="t"><i style="width:${p.v/mx*100}%"></i></span><span class="num">${p.v} · ${p.s} sess.</span></div>`).join('')}</div>
+   <h3>Ultimi collegamenti</h3>
+   <div class="tablebox"><table><thead><tr><th>Quando</th><th>Dispositivo</th><th>Lingua</th><th>Già venuto</th></tr></thead><tbody>
+   ${v.slice(0,25).map(x=>`<tr><td class="num">${new Date(x.t).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'medium'})}</td><td>${esc(x.device||'')}</td><td>${esc(x.lang||'')}</td><td>${x.ret?'sì':'no'}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nessun collegamento ancora.</td></tr>'}
+   </tbody></table></div>`;
 }
 
 </script>
