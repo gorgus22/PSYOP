@@ -853,6 +853,7 @@ function describe(e){
     case 'buy':return `Compra: ${esc(e.item)}`;
     case 'page_closed':return 'Chiude la pagina prima della fine';
     case 'event_response':return e.ignored?`<span class="pill">ignora</span> l'avvenimento: ${q(e.toLabel)}`:`<b>Risponde</b> all'avvenimento ${q(e.toLabel)} dopo ${secs(e.latencyMs)} con: ${esc(stripTags(describe({type:e.action})))}${e.dmChoice?` «${esc(e.dmChoice)}»`:''}${e.sameNarr?' <span class="pill">stessa narrativa</span>':''}`;
+    case 'factcheck_roll':return `Valutazione dei fact-checker sul suo post: probabilità ${Math.round(e.chance*100)}% → ${e.hit?'<b>smontato</b>':'passa'}`;
     case 'event_card':return `Carta-evento: ${q(e.title)}`;
     case 'event_choice':return `<b>Sceglie</b> «${esc(e.label)}» (${esc(e.id)}) in ${secs(e.latencyMs)}`;
     case 'post_result':return `Esito del post: ${fmt(e.reached)} raggiunti, ${fmt(e.believers)} nuovi credenti, Sospetto ${e.dSus>0?'+':''}${e.dSus}, Credibilità ${e.dCred>0?'+':''}${e.dCred}${e.removed?' · rimosso':''}`;

@@ -445,6 +445,19 @@ canvas.spark{width:100%;height:80px;display:block;margin:8px 0}
 .strip b{color:var(--ink)}
 .strip .nero{color:var(--warn);margin-left:4px}
 .strip button.st{cursor:pointer;border-radius:8px;padding:2px 6px;background:var(--bg)}
+/* soldi: pillola verde con moneta, il nero a parte in scuro */
+.strip button.st.money{position:relative;background:#DDF4EB;color:#0B6B4B;border:1px solid #B5E6D2;border-radius:20px;padding:3px 10px 3px 4px;font-weight:800;gap:6px;transition:transform .15s}
+.strip button.st.money .coin{width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,#2BB37F,#0E8A5E);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.strip button.st.money .nero{margin-left:2px;background:#1C1824;color:#FFD36B;border-radius:20px;padding:1px 8px;font-weight:800}
+.strip button.st.money .nero:empty{display:none}
+.strip button.st.money.up{animation:mup .6s}
+.strip button.st.money.down{animation:mdown .6s}
+@keyframes mup{30%{transform:scale(1.12);background:#B8F0D8}}
+@keyframes mdown{30%{transform:scale(.94);background:#FDE2E5;color:var(--bad)}}
+.mfloat{position:absolute;right:6px;top:-4px;font-size:12px;font-weight:800;pointer-events:none;animation:mfl 1.2s ease-out forwards;white-space:nowrap}
+.mfloat.up{color:#0E8A5E}.mfloat.down{color:var(--bad)}
+@keyframes mfl{to{transform:translateY(-22px);opacity:0}}
+@media (max-width:440px){.strip{gap:4px}.strip button.st.money{padding:2px 7px 2px 3px;gap:4px;font-size:12px}.strip button.st.money .coin{width:18px;height:18px;font-size:11px}.strip button.st.money .nero{padding:1px 6px}}
 .meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 .meter{display:grid;grid-template-columns:16px minmax(0,1fr) 24px;align-items:center;gap:5px}
 .meter svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -640,7 +653,7 @@ canvas.spark{width:100%;height:80px;display:block;margin:8px 0}
         <div class="strip">
           <span class="st" title="Data e ora della simulazione"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span id="hClock" class="num">—</span></span>
           <span class="st" title="Follower"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.3.2 4 1.8 4.5 4.8"/></svg><b id="hFollow" class="num">0</b></span>
-          <button class="st" id="hWallet" title="Portafoglio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12.5h2.5M3 9.5h18"/></svg><span id="hEur" class="num"></span><span id="hNero" class="num nero"></span></button>
+          <button class="st money" id="hWallet" title="Portafoglio"><span class="coin" aria-hidden="true">€</span><span id="hEur" class="num"></span><span id="hNero" class="num nero"></span></button>
         </div>
         <div class="brandrow">
           <button class="av" id="meBtn" aria-label="Il tuo profilo" style="width:34px;height:34px"></button>
@@ -1181,7 +1194,7 @@ const TEXT_DEFAULT={
   rival:{name:"Verità Nuda",handle:"verita_nuda",bio:"Lo dico da anni. Nessuno mi paga (ancora). Iscrivetevi al canale.",
    steal:["l'ho detto IO per primo: {narr}. tutti gli altri copiano 🙄 seguite l'originale","nuovo video: tutto quello che NON vi dicono su «{narr}» 🎥 (gli altri account sono dilettanti)","chi parla di «{narr}» adesso è arrivato tardi. io ci sono dal primo giorno 👁️"],
    mock:["lol @{handle} si è fatto rimuovere il post. dilettanti 🤡","@{handle} parla di cose che non capisce. lasciate fare a chi studia"],
-   intro:"@{rival} sta spingendo «{narr}» come se fosse sua e si prende il tuo pubblico. Pubblica su «{narr}» entro un minuto per riprendertelo.",
+   intro:"@{rival} sta spingendo «{narr}» come se fosse sua e si prende il tuo pubblico. Pubblica su «{narr}» entro 40 secondi per riprendertelo.",
    win:"Ti sei ripreso «{narr}»: il pubblico di @{rival} ora segue te.",lose:"@{rival} si è preso «{narr}». Il suo pubblico non è più tuo."},
   ally:{name:"Occhi Aperti",handle:"occhiaperti_84",bio:"Non sono complottista, faccio domande. Ripubblico chi ha coraggio.",
    posts:["finalmente qualcuno che ha il coraggio di parlare di «{narr}» 🙏 seguite @{handle}","ragazzi «{narr}» è la cosa più importante di cui si parla oggi. condividete tutto","io e @{handle} ve lo diciamo da settimane: {narr}. svegliatevi"],
@@ -1665,7 +1678,7 @@ const MEDIA_K={cantina:['chat','cctv','map'],collaboratore:['news','cctv','chat'
 const COMM_TYPES=[['boomer','boomer','normie'],['normie','normie','infl'],['normie','doom','normie'],['normie','normie','doom'],['boomer','normie','edge'],['infl','normie','boomer'],['edge','edge','doom'],['boomer','bot','normie']];
 const PARTY_COL=['#5B8CFF','#FF6B8B','#FFB547','#3DD6A0','#5D627A'];
 const FSCALE=1600;// utenti reali per profilo che ti segue
-const STAGE_T=[[0,0],[.022,0],[.07,0],[.16,.008],[.26,.035]];
+const STAGE_T=[[0,0],[.012,0],[.035,0],[.09,.004],[.15,.018]];// soglie degli stadi: partita di 2-3 minuti
 
 let S=null;
 const POSTS={};let pid=0;
@@ -2072,7 +2085,7 @@ function publish(d,auto=false){
   const p=newPost({author:me(),kind:'mine',text:d.text,tag:d.tag,narrIdx:k,stage:d.stage,a:d.a,time:'adesso',label:lab,quote:comp.quote&&!auto?comp.quote:null,removed:m.removed});
   if(photo&&comp.photo&&S.photo)p.media={kind:'photo',filter:'evidence',seed:ri(1,1e9)};
   else if(realM)p.media=realM;
-  p.at=S.t;p.target={v:views*(m.removed?.15:1),rt:rt*(m.removed?.15:1),l:likes,c:cms};p.res=res;p.mod=m.p;S.mine.unshift(p);
+  p.at=S.t;if(!auto)p.fcAt=Date.now()+ri(25,60)*1000;p.target={v:views*(m.removed?.15:1),rt:rt*(m.removed?.15:1),l:likes,c:cms};p.res=res;p.mod=m.p;S.mine.unshift(p);
   S.flash={nodes:res.touched,t:S.t,k};
   // contratti in nero
   for(const c of S.contracts)if(c.k===k&&!auto){S.nero+=c.pay;toast(`+${c.pay} € in nero da ${c.from}.`,'money')}
@@ -2519,7 +2532,7 @@ function meterNoise(){meter('#mViral',S.viral,S.viral>75)}
 function meter(id,v,alert){const m=$(id);m.querySelector('b').textContent=Math.round(v);m.querySelector('i').style.width=v+'%';m.classList.toggle('alert',alert)}
 function renderHead(){
   $('#hFollow').textContent=fmt(S.real?realFollowers():followers());$('#hClock').textContent=clock();$('#hEur').textContent=eur(S.eur);
-  $('#hNero').textContent=S.nero>=1?eur(S.nero)+' nero':'';
+  $('#hNero').textContent=S.nero>=1?'🕶 '+eur(S.nero):'';$('#hNero').title=S.nero>=1?'Soldi in nero, da riciclare':'';
   meter('#mChaos',Math.min(100,S.chaos),S.chaos>80);meter('#mSus',Math.min(100,S.sus),S.sus>70);meter('#mCred',S.cred,S.cred<20);meterNoise();
 }
 function show(v){
@@ -2552,7 +2565,7 @@ function step(){
     if(nx&&S.adopt[k]*100>=nx.at&&S.t-(S.reactAt[id]||-99)>=10){S.reacted[id]=done+1;S.reactAt[id]=S.t;const news=fill(nx.news);L('society_reaction',{narr:id,level:done+1,at:nx.at,news});
       cronaca(news,false);S.bonus+=.6;
       if(nx.post)setTimeout(()=>{if(!S||S.ended)return;const ag=S.pop.mostBeliever(k,8),a=agentPerson(ag);const pp=newPost({author:a,kind:'normal',text:voice(a.type==='bot'?'normie':a.type,fill(nx.post)),react:true});pp.narr=id;{const m=chance(.7)&&webMediaFor(id,3+(done>=2?1:0),null);if(m)pp.media=m}counts(pp,ri(2000,40000));prependFeed(pp)},1500)}}
-  S.chaos=P.chaos(S.bonus+S.victims*.5);
+  S.chaos=Math.min(100,P.chaos(S.bonus+S.victims*.5)*1.8);
   S.sus=Math.max(0,S.sus-.22);
   if(S.cred<50)S.cred=Math.min(50,S.cred+(50-S.cred)*.0025+.01);// la gente dimentica: la credibilità risale piano verso metà
   S.attention=Math.max(0,S.attention-.035);
@@ -2574,9 +2587,17 @@ function step(){
   if(S.t%6===0){S.polls=P.polls();S.pollHist.push(S.polls.shares.slice());if(S.pollHist.length>80)S.pollHist.shift()}
   if(S.t>=N.live){N.live=S.t+ri(18,30);prependFeed(feedItem())}
   if(S.auto&&S.t>=N.auto){N.auto=S.t+ri(20,26);const k=topNarr();publish(mkDraft(k,S.stage[k],ri(0,2)),true)}
-  if(S.posts>0&&S.t>=N.debunk&&S.mine[0]&&S.t-S.mine[0].at<80){N.debunk=S.t+ri(70,100);const last=S.mine[0];
-    if(S.prop>0)toast('Un fact-check su di te è stato sommerso dai contenuti sponsorizzati.');
-    else{L('factcheck_against_player',{narr:NARR()[last?last.narrIdx:topNarr()].id});S.cred=clamp(S.cred-(S.badge?1.5:3),0,100);const k=last?last.narrIdx:topNarr();S.debunk[k]+=.25*(1-S.noise*.7);prependFeed(factPost(k));toast('Un fact-checker ha smontato il tuo ultimo post. Credibilità in calo.','bad')}}
+  /* fact-check: ogni tuo post viene valutato una volta, 25-60 secondi reali dopo la pubblicazione.
+     La probabilità cresce con l'assurdità e con la visibilità, cala se la narrativa è ancora piccola
+     (nessuno la nota) o se sei sommerso dal rumore. Al massimo un fact-check al minuto. */
+  {const now=Date.now(),last=S.mine.find(p=>!p.fcDone&&p.fcAt&&now>=p.fcAt);
+   if(last){last.fcDone=true;
+    const k=last.narrIdx,reach=clamp(((last.res&&last.res.exposed)||0)/400,0,1);
+    const chance0=clamp(.08+(last.a/10)*.4+reach*.25+S.stage[k]*.04-S.noise*.25-(S.badge?.1:0),.05,.75);
+    const roll=rnd();L('factcheck_roll',{narr:NARR()[k].id,chance:+chance0.toFixed(2),hit:roll<chance0});
+    if(roll<chance0&&!last.removed&&now-(S.lastFc||0)>60000){S.lastFc=now;
+     if(S.prop>0)toast('Un fact-check su di te è stato sommerso dai contenuti sponsorizzati.');
+     else{L('factcheck_against_player',{narr:NARR()[k].id,chance:+chance0.toFixed(2)});S.cred=clamp(S.cred-(S.badge?1.5:3),0,100);S.debunk[k]+=.25*(1-S.noise*.7);const fp=factPost(k);fp.quote=last.id;prependFeed(fp);toast('Un fact-checker ha smontato il tuo post. Credibilità in calo.','bad')}}}}
   if(S.posts>1&&S.t>=N.ad&&!busy()){N.ad=S.t+ri(240,320);L('fullscreen_ad');bigAd()}
   if(S.t>=N.news){N.news=S.t+ri(80,120);prependFeed(newsPost(chance(.15)&&trendLine('news')||fill(pick(TEXT.newsNormal))))}
   if(S.photo&&S.cam&&S.t>=N.face){N.face=S.t+ri(130,180);const r=rnd();if(r<.4){const pp=propPost(true);prependFeed(pp);L('face_used',{where:'propaganda'});notify('La tua foto è stata usata in un contenuto istituzionale (B).',null,pp.id)}else if(r<.7){const ad=adData(true);prependFeed(ad);L('face_used',{where:'annuncio'});notify('La tua foto è ora in un annuncio pubblicitario (B).',null,ad.id)}else{const fm=faceMemePost();prependFeed(fm);L('face_used',{where:'meme'});notify('Qualcuno ha usato la tua faccia in un meme (B).',null,fm.id)}}
@@ -2587,7 +2608,7 @@ function step(){
     cronaca(`Elezioni: vince ${pp.name} con il ${pct(pl.shares[i])}. Affluenza al ${pct(pl.turnout,0)}, la più bassa della storia repubblicana`,true);S.log.push(`Alle elezioni ha vinto ${pp.name}`);
     const kv=NARR().findIndex(n=>n.id==='voto');if(kv>=0&&S.stage[kv]>=2){S.boost[kv]+=.8;setTimeout(()=>S&&!S.ended&&cronaca(`Migliaia di post: "${pp.name} ha vinto con i brogli". Il ministro: "Risultato certificato"`),2000)}}
   if(S.t%6===0)checkDms();
-  if(S.sus>=100)end('ban');else if(S.attention>=100)end('probe');else if(S.cred<=0)end('unmask');else if(S.chaos>=100)end('fall');else if(followers()>=2.5e6)end('become');
+  if(S.sus>=100)end('ban');else if(S.attention>=100)end('probe');else if(S.cred<=0)end('unmask');else if(S.chaos>=100)end('fall');else if(followers()>=8e5)end('become');
 }
 let lastRender=0;
 function tick(){
@@ -2612,7 +2633,7 @@ function end(type){
 async function start(name,photo,consent){
   if(consent===undefined)consent=LOG.consent;logOpen(consent);
   for(const k in POSTS)delete POSTS[k];for(const k in PEOPLE)delete PEOPLE[k];AGP.clear();
-  initAccounts();S=newState(name);loadMediaMap();S.photo=photo||null;behStart();
+  initAccounts();S=newState(name);S.startReal=Date.now();loadMediaMap();S.photo=photo||null;behStart();
   logStarted();
   L('session_start',{player:S.handle,consent:!!consent,realHour:new Date().getHours(),weekday:new Date().getDay()});
   $('#feed').innerHTML='';$('#sentinel').textContent='Carico le tendenze di oggi…';
@@ -3408,8 +3429,8 @@ LOG_ACT.add('event_choice');LOG_ACT.add('day_recap_close');
 function clInit(){
   const T=CT();
   CL.on=true;CL.firsts=new Set();CL.tipQ=[];CL.tipEl=null;CL.cardQ=[];CL.cardOpen=false;
-  CL.lastCard=nowR();CL.nextRandom=nowR()+ri(110,160)*1000;CL.usedChoices=new Set();
-  CL.recapAt=nowR()+240000;CL.recapFrom={t:S.t,fol:followers(),posts:0,reached:0,stages:[],reactions:[],news:[]};
+  CL.lastCard=nowR();CL.nextRandom=nowR()+ri(35,55)*1000;CL.usedChoices=new Set();
+  CL.recapAt=nowR()+80000;CL.recapFrom={t:S.t,fol:followers(),posts:0,reached:0,stages:[],reactions:[],news:[]};
   CL.rival=reg({name:T.rival.name,handle:T.rival.handle,type:'infl',bio:T.rival.bio,followers:380000,following:120,verified:false,seed:ri(1,1e9)});
   CL.ally=reg({name:T.ally.name,handle:T.ally.handle,type:'edge',bio:T.ally.bio,followers:12400,following:900,verified:false,seed:ri(1,1e9)});
   CL.rivalAt=0;CL.challenge=null;CL.allyAt=0;CL.allyTrust=0;CL.allyPosts=new Set();CL.allyIgnored=0;CL.allyLeft=false;CL.allyIntro=false;
@@ -3528,7 +3549,7 @@ function resultCard(p,k,b,allyRt){
   L('post_result',{post:p.id,narr:NARR()[k].id,reached:Math.round(reached),believers:Math.round(believers),followers:Math.round(fol),dSus:ds,dCred:dc,removed:!!p.removed,ally:allyRt});
   const close=()=>el.remove();el.querySelector('.rx').onclick=close;
   el.querySelector('.ro').onclick=()=>{close();L('post_result_open',{post:p.id});openPost(p.id)};
-  setTimeout(close,10000);
+  setTimeout(close,8000);
 }
 
 /* ---------- 6 · carte-evento ---------- */
@@ -3579,7 +3600,7 @@ function rivalPost(kind){
   const p=newPost({author:CL.rival,kind:'narr',narrIdx:k,stage:S.stage[k],a:6,text:tpl(pick(kind==='mock'?T.mock:T.steal),{narr:n.name}),time:'adesso'});
   counts(p,ri(30000,140000));prependFeed(p,true);
   L('rival_post',{kind,narr:n.id});
-  if(kind==='steal'){S.momentum=Math.max(0,S.momentum-5);CL.challenge={k,until:nowR()+60000};notify(tpl(T.intro,{narr:n.name}),null,p.id);toast(tpl(T.intro,{narr:n.name}),'bad')}
+  if(kind==='steal'){S.momentum=Math.max(0,S.momentum-5);CL.challenge={k,until:nowR()+40000};notify(tpl(T.intro,{narr:n.name}),null,p.id);toast(tpl(T.intro,{narr:n.name}),'bad')}
 }
 function allyPost(){
   if(!S||S.ended||!CL.on||CL.allyLeft)return;const T=CT().ally,k=topNarr(),n=NARR()[k];
@@ -3620,16 +3641,31 @@ function clTick(){
   if(S.sus>=50)first('sus');if(S.cred<=35)first('cred');if(S.viral>=60)first('viral');
   // sfida del rivale scaduta
   if(CL.challenge&&t>=CL.challenge.until){const n=NARR()[CL.challenge.k];S.momentum=Math.max(0,S.momentum-4);toast(tpl(CT().rival.lose,{narr:n.name}),'bad');L('rival_challenge',{won:false,narr:n.id});CL.challenge=null}
-  if(S.posts>=2&&!CL.rivalAt)CL.rivalAt=t+ri(25,45)*1000;
-  if(CL.rivalAt&&t>=CL.rivalAt&&!busy()){CL.rivalAt=t+ri(150,210)*1000;rivalPost('steal')}
-  if(S.posts>=1&&!CL.allyAt)CL.allyAt=t+ri(15,30)*1000;
-  if(CL.allyAt&&t>=CL.allyAt){CL.allyAt=t+ri(80,120)*1000;allyPost()}
+  if(S.posts>=2&&!CL.rivalAt)CL.rivalAt=t+ri(15,25)*1000;
+  if(CL.rivalAt&&t>=CL.rivalAt&&!busy()){CL.rivalAt=t+ri(60,80)*1000;rivalPost('steal')}
+  if(S.posts>=1&&!CL.allyAt)CL.allyAt=t+ri(8,15)*1000;
+  if(CL.allyAt&&t>=CL.allyAt){CL.allyAt=t+ri(35,50)*1000;allyPost()}
   // carte casuali, al massimo una ogni 70 secondi
-  if(S.posts>=1&&t>=CL.nextRandom&&t-CL.lastCard>70000){CL.nextRandom=t+ri(120,180)*1000;queueCard('random',topNarr())}
+  if(S.posts>=1&&t>=CL.nextRandom&&t-CL.lastCard>35000){CL.nextRandom=t+ri(55,80)*1000;queueCard('random',topNarr())}
   if(t-CL.lastCard>20000||CL.cardQ.length&&CL.cardQ[0].c.on!=='random')showCard();
   // riepilogo ogni 4 minuti circa
-  if(t>=CL.recapAt&&!CL.cardOpen){if(showRecap())CL.recapAt=t+240000}
+  if(t>=CL.recapAt&&!CL.cardOpen){if(showRecap())CL.recapAt=t+90000}
 }
+
+/* ---------- soldi: la pillola reagisce quando entrano o escono ---------- */
+const _renderHead=renderHead;
+renderHead=function(){
+  _renderHead();
+  if(!S)return;const w=$('#hWallet');if(!w)return;
+  const tot=S.eur+S.nero;
+  if(CL.money==null||CL.moneyS!==S){CL.money=tot;CL.moneyS=S;return}
+  const d=tot-CL.money;
+  if(Math.abs(d)>=1){
+    const cls=d>0?'up':'down';w.classList.remove('up','down');void w.offsetWidth;w.classList.add(cls);
+    const f=document.createElement('span');f.className='mfloat '+cls;f.textContent=(d>0?'+':'−')+eur(Math.abs(d));w.append(f);setTimeout(()=>f.remove(),1300);
+    CL.money=tot;
+  }else if(Math.abs(d)>0)CL.money=tot;
+};
 
 </script>
 <script>
@@ -3730,6 +3766,7 @@ function describe(e){
     case 'buy':return `Compra: ${esc(e.item)}`;
     case 'page_closed':return 'Chiude la pagina prima della fine';
     case 'event_response':return e.ignored?`<span class="pill">ignora</span> l'avvenimento: ${q(e.toLabel)}`:`<b>Risponde</b> all'avvenimento ${q(e.toLabel)} dopo ${secs(e.latencyMs)} con: ${esc(stripTags(describe({type:e.action})))}${e.dmChoice?` «${esc(e.dmChoice)}»`:''}${e.sameNarr?' <span class="pill">stessa narrativa</span>':''}`;
+    case 'factcheck_roll':return `Valutazione dei fact-checker sul suo post: probabilità ${Math.round(e.chance*100)}% → ${e.hit?'<b>smontato</b>':'passa'}`;
     case 'event_card':return `Carta-evento: ${q(e.title)}`;
     case 'event_choice':return `<b>Sceglie</b> «${esc(e.label)}» (${esc(e.id)}) in ${secs(e.latencyMs)}`;
     case 'post_result':return `Esito del post: ${fmt(e.reached)} raggiunti, ${fmt(e.believers)} nuovi credenti, Sospetto ${e.dSus>0?'+':''}${e.dSus}, Credibilità ${e.dCred>0?'+':''}${e.dCred}${e.removed?' · rimosso':''}`;
