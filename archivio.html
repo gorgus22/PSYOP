@@ -91,6 +91,7 @@ tbody tr.click:hover td{background:var(--bg)}
 .rw-world{background:linear-gradient(140deg,#3D6FE0,#14936A)}
 .rw-society{background:linear-gradient(140deg,#1C1824,#D7263D)}
 .rw-dm{background:linear-gradient(140deg,#0E5E7A,#7A3FE0)}
+.rw-scroll{background:linear-gradient(140deg,#0E5E7A,#E0218A)}
 .rw-eyes{background:linear-gradient(140deg,#E0218A,#C98A00)}
 .rw-arch{background:linear-gradient(140deg,#1C1824,#7A3FE0)}
 .rw-end{background:linear-gradient(140deg,#1C1824,#3A3346)}
@@ -205,7 +206,7 @@ const TEXT_DEFAULT={
   {id:"centro",name:"Patto Civico",leader:"Alberto Gremigni",handle:"albertogremigni",role:"Portavoce",bio:"Patto Civico. Competenza, moderazione, buonsenso. Sondaggi: 4%."}
  ],
  narratives:[
-  {id:"cantina",name:"La trattoria che rapisce i bambini",ref:"Pizzagate, 2016",tech:"Cospirazione partecipativa",tags:["#DaNandoGate","#salviamoliTutti","#cantinaGate"],act:"portare i figli alle feste",
+  {id:"cantina",color:"#E4572E",name:"La trattoria che rapisce i bambini",ref:"Pizzagate, 2016",tech:"Cospirazione partecipativa",tags:["#DaNandoGate","#salviamoliTutti","#cantinaGate"],act:"portare i figli alle feste",
    affinity:[0.6,0.9,0.4,0.1,0.5,0.7,0.6,0.9],
    stages:[
     ["raga ma perché l'assessore Ferraresi nelle mail scrive sempre 'mozzarelle' e 'tavolo per i piccoli'?? 🍕👀 chiedo eh","la parola PIZZA compare 41 volte in un mese nelle mail di un assessore alla CULTURA. 41. ok io vado a dormire 🙃","non dico niente. leggetevi le mail di Ferraresi e poi ditemi voi 👁️👁️"],
@@ -214,7 +215,7 @@ const TEXT_DEFAULT={
     ["un deputato ha fatto un'interrogazione su Da Nando 📜 non è più teoria raga è INDAGINE","il TG ne parla solo per dire che è falso. perché tutta sta fretta?? 🤔🤔","ormai lo sa pure mia nonna. mancano solo le manette 🔗"],
     ["se la polizia non entra in quella cantina ci entriamo noi. 🚨","domani a pranzo da Nando. non per la margherita. chi c'è c'è","chi lavora da Nando ha fatto la sua scelta. adesso tocca a noi"]],
    news:["Il titolare della trattoria Da Nando: 'Non abbiamo nemmeno una cantina'. Minacce ai camerieri","Quattrocento recensioni false in una notte: la trattoria chiude per una settimana","Un deputato presenta un'interrogazione su Da Nando: 'Chiediamo solo chiarezza'","{citta}, uomo armato entra nella trattoria Da Nando 'per liberare i bambini'. Spara nel ripostiglio: non c'è nessuno"]},
-  {id:"collaboratore",name:"Il partito ha fatto uccidere il suo uomo",ref:"Seth Rich, 2016",tech:"Information laundering",tags:["#GiustiziaPerDavide","#chiHaUccisoRinaldi","#partitoAssassino"],act:"fidarsi della polizia",
+  {id:"collaboratore",color:"#8E44AD",name:"Il partito ha fatto uccidere il suo uomo",ref:"Seth Rich, 2016",tech:"Information laundering",tags:["#GiustiziaPerDavide","#chiHaUccisoRinaldi","#partitoAssassino"],act:"fidarsi della polizia",
    affinity:[0.5,0.3,0.6,0.2,0.6,0.3,0.5,1],
    stages:[
     ["Davide Rinaldi, 27 anni, del Fronte Democratico. 'rapina'. gli hanno lasciato il PORTAFOGLIO. rapina eh 🙂","il telefono di Rinaldi sparito. il portafoglio no. pensateci 10 secondi. 📱❌💳✅","due colpi alle 4 di notte e non rubano niente. chiamatela rapina se vi fa dormire meglio 💤"],
@@ -223,7 +224,7 @@ const TEXT_DEFAULT={
     ["Ansia24 ha ripreso la pista politica. poi l'ha tolta dopo 7 giorni. CHI LI HA CHIAMATI? ☎️","il caso Rinaldi in prima serata 📺 il partito: 'no comment'. lol","ormai lo dicono pure in tv: Rinaldi sapeva troppo 🤐"],
     ["i vertici del Fronte sanno. noi sappiamo chi sono loro.","Giustizia per Davide. sabato sotto la sede del partito. 🔥","hanno fatto fuori uno dei loro. ora tocca a loro avere paura"]],
    news:["La famiglia Rinaldi: 'Smettete di usare la morte di nostro figlio'","Il bollettino sul caso Rinaldi era falso: costruito all'estero e rilanciato da 2.000 account","Ansia24 ritira il servizio sul caso Rinaldi dopo sette giorni: 'Non verificato'","Sede del Fronte Democratico assaltata a {citta}: due militanti feriti. I genitori di Rinaldi: 'Basta'"]},
-  {id:"soccorritori",name:"I soccorritori sono attori pagati",ref:"White Helmets, 2015–18",tech:"Firehose of falsehood",tags:["#soccorritoriAttori","#nonDonate","#alluvioneFinta"],act:"donare agli alluvionati",
+  {id:"soccorritori",color:"#E89B1C",name:"I soccorritori sono attori pagati",ref:"White Helmets, 2015–18",tech:"Firehose of falsehood",tags:["#soccorritoriAttori","#nonDonate","#alluvioneFinta"],act:"donare agli alluvionati",
    affinity:[0.7,0.5,0.6,0.15,0.6,0.5,0.4,0.8],
    stages:[
     ["la volontaria col bambino in braccio all'alluvione di {citta} è LA STESSA del terremoto di 2 anni fa. stessa giacca. 🧥🧥 zoomate","perché i volontari hanno SEMPRE una telecamera addosso?? 🎥 chi li riprende??","le foto dell'alluvione sono troppo perfette. luce perfetta, lacrime perfette. 🎬 ciak si gira"],
@@ -232,7 +233,7 @@ const TEXT_DEFAULT={
     ["il dossier citato in audizione ufficiale. ah ma eravamo complottisti eh 😏","donazioni per {citta} -70% 📉 la gente si è SVEGLIATA","anche un senatore ha condiviso il dossier. il vento sta cambiando 🌬️"],
     ["le comparse tornano a {citta} domani. accogliamole come meritano 🦺","hanno le pettorine gialle. si riconoscono da lontano.","chi recita sulla pelle degli alluvionati non deve sentirsi tranquillo"]],
    news:["Protezione Civile: 'La volontaria della foto è una persona reale, e ha ricevuto 300 minacce'","Crollano le donazioni per gli alluvionati: -70% in una settimana","Il dossier della blogger citato in commissione. Era pieno di foto di altri disastri","{citta}, volontari aggrediti mentre spalano il fango: tre feriti, le squadre si ritirano"]},
-  {id:"laboratorio",name:"Il virus è scappato dalla base NATO",ref:"Fort Detrick, 2020 · Biolab in Ucraina, 2022",tech:"Seme statale, amplificazione estera",tags:["#CampArdeaLeaks","#virusNATO","#apriteLaBase"],act:"vaccinarsi",
+  {id:"laboratorio",color:"#2E9E6B",name:"Il virus è scappato dalla base NATO",ref:"Fort Detrick, 2020 · Biolab in Ucraina, 2022",tech:"Seme statale, amplificazione estera",tags:["#CampArdeaLeaks","#virusNATO","#apriteLaBase"],act:"vaccinarsi",
    affinity:[0.7,0.7,0.6,0.15,0.5,0.9,0.4,0.8],
    stages:[
     ["strano eh che la nuova influenza parta proprio a 4 km dalla base NATO di Camp Ardea 🦠🪖 chiedo","ma nel laboratorio di Camp Ardea cosa fanno esattamente?? nessuno lo sa. NESSUNO.","primi casi vicino alla base. ultimi casi ovunque. coincidenze 🙃🙃"],
@@ -241,7 +242,7 @@ const TEXT_DEFAULT={
     ["pure il conduttore di Sera Libera si chiede cosa c'è a Camp Ardea 📺 la domanda è legittima","un senatore chiede l'ispezione. il governo dice NO. fatevi due conti 🧮","se ne parla in prima serata. ditemi ancora che è una bufala, dai"],
     ["il recinto di Camp Ardea è lungo. nessuno può sorvegliarlo tutto.","sabato ingresso nord. andiamo a vedere le provette 🧪","i soldati della base vivono in paese. lo sappiamo tutti"]],
    news:["Il ministero della Difesa: 'A Camp Ardea non esiste nessun laboratorio biologico'","La teoria nasce da un tweet di un portavoce di Valdania, rilanciato da 3.000 account in 24 ore","Il conduttore di Sera Libera riprende la pista di Camp Ardea: picco di ricerche online","Scontri davanti alla base di Camp Ardea: 14 feriti, un militare in prognosi riservata"]},
-  {id:"piano",name:"La pandemia era pianificata",ref:"Plandemic, 2020",tech:"Ricaricamento oltre le rimozioni",tags:["#PandemiaPianificata","#IlPiano","#ricaricatelo"],act:"portare i figli dal pediatra",
+  {id:"piano",color:"#3D6FE0",name:"La pandemia era pianificata",ref:"Plandemic, 2020",tech:"Ricaricamento oltre le rimozioni",tags:["#PandemiaPianificata","#IlPiano","#ricaricatelo"],act:"portare i figli dal pediatra",
    affinity:[0.6,0.9,0.5,0.1,0.4,1,0.4,0.6],
    stages:[
     ["avete visto 'Il Piano'?? 26 minuti. una ricercatrice spiega che la pandemia era PROGRAMMATA 📅🦠","'Il Piano' rimosso dopo 6 ore. cosa c'è dentro che non dobbiamo vedere? 🙈","mia madre ha visto Il Piano e non dorme più. io l'ho visto 2 volte. ora capisco tutto"],
@@ -250,7 +251,7 @@ const TEXT_DEFAULT={
     ["Il Piano ha più views del discorso del Presidente della Repubblica 📊 il popolo ha scelto","un medico di {citta} fa vedere Il Piano in sala d'attesa 👨‍⚕️ HA RAGIONE","pure chi lo smentisce lo sta facendo vedere lol. abbiamo vinto"],
     ["non vaccinate i figli. non portateli dal pediatra. fidatevi del Piano 🚫💉","i centri vaccinali vanno chiusi. con le buone o con le cattive.","i pediatri di {citta} hanno una lista dei bambini. noi abbiamo la loro"]],
    news:["'Il Piano' smentito punto per punto: 2,5 milioni di interazioni prima delle rimozioni","Ricaricato 40.000 volte su 12 piattaforme: le rimozioni arrivano sempre troppo tardi","Vaccinazioni pediatriche in calo del 18% a {citta}. I pediatri: 'Ci chiedono del Piano'","Focolaio di morbillo in una scuola di {citta}: 31 bambini ricoverati"]},
-  {id:"voto",name:"L'app ha rubato le elezioni",ref:"Dominion, 2020",tech:"Il mainstream fa da megafono",tags:["#VotoRubato","#VotoFacileGate","#nonÈilMioGoverno"],act:"votare",
+  {id:"voto",color:"#C0392B",name:"L'app ha rubato le elezioni",ref:"Dominion, 2020",tech:"Il mainstream fa da megafono",tags:["#VotoRubato","#VotoFacileGate","#nonÈilMioGoverno"],act:"votare",
    affinity:[0.6,0.4,0.7,0.2,0.6,0.4,0.5,1],
    stages:[
     ["ma l'app VotoFacile CHI l'ha fatta?? qualcuno ha letto i termini? 📱🗳️","mio padre vota con l'app → ERRORE → 'voto registrato'. registrato DOVE?? 🤨","al mio seggio 40 schede in più dei votanti. 40. matematica 🧮"],
@@ -259,7 +260,7 @@ const TEXT_DEFAULT={
     ["Sera Libera manda l'inchiesta su VotoFacile 3 sere di fila 📺📺📺 non siamo più soli","anche un ministro dice 'qualche dubbio è legittimo'. il dubbio è UFFICIALE","il conduttore di Sera Libera ha detto in diretta quello che diciamo da mesi 🗣️"],
     ["il palazzo è di chi se lo prende.","sabato tutti a Roma. senza bandiere, senza telefoni, senza paura 🇮🇹","gli scrutatori del mio comune hanno nomi e cognomi. teniamoli d'occhio 👁️"]],
    news:["VotoFacile, il Garante: 'Sistema verificato da tre enti indipendenti'","Petizione per annullare le elezioni: 2 milioni di firme in 48 ore, metà da account creati ieri","Causa contro Sera Libera: dalle chat interne emerge che i conduttori sapevano che le accuse erano false","Assalto ai palazzi istituzionali: Parlamento evacuato, è la diretta più vista nella storia di Psyop"]},
-  {id:"clima",name:"Gli incendi li accende un'arma climatica",ref:"Incendi di Maui, 2023",tech:"Media sintetici",tags:["#armaClimatica","#nonEraUnFulmine","#ciBruciano"],act:"credere alle allerte meteo",
+  {id:"clima",color:"#F06A00",name:"Gli incendi li accende un'arma climatica",ref:"Incendi di Maui, 2023",tech:"Media sintetici",tags:["#armaClimatica","#nonEraUnFulmine","#ciBruciano"],act:"credere alle allerte meteo",
    affinity:[0.6,0.5,0.5,0.15,0.5,0.8,0.5,0.6],
    stages:[
     ["guardate sta foto dell'incendio in Sicilia: un RAGGIO dal cielo prima delle fiamme ☀️⚡🔥 non è un fulmine","perché le case bruciate e gli alberi intorno no?? 🏠🔥🌳✅ fatevi UNA domanda","il giorno prima il cielo aveva un colore che non avevo MAI visto 🟣"],
@@ -268,7 +269,7 @@ const TEXT_DEFAULT={
     ["pure un ex generale in tv dice che le armi climatiche esistono 🎖️ non chiamatela più teoria","la procura apre un fascicolo sull'incendio ⚖️ CI HANNO DATO RAGIONE","se ne parla in 31 lingue 🌍 il mondo ha capito"],
     ["gli ingegneri della centrale meteo di {citta} sanno. hanno famiglia.","le antenne meteo vanno abbattute prima che ci brucino tutti 📡","stanotte tocca a loro sentire il calore 🔥"]],
    news:["Vigili del fuoco: 'Incendio partito da un cavo elettrico, nessuna arma'","Le foto dell'arma climatica erano generate con l'IA: 85 account falsi, post in 31 lingue","La raccolta fondi per gli sfollati si ferma: 'Ci scrivono che è tutto finto'","Centralina meteo di {citta} data alle fiamme: un tecnico ustionato"]},
-  {id:"androide",name:"Il Premier è un androide",ref:"Teorie dei 'sosia' e dei rettiliani, anni '90–oggi",tech:"Rumor trasformato in prodotto",tags:["#VellutiAndroide","#premierRobot","#riavviatelo"],act:"guardare il telegiornale",
+  {id:"androide",color:"#4F6D9A",name:"Il Premier è un androide",ref:"Teorie dei 'sosia' e dei rettiliani, anni '90–oggi",tech:"Rumor trasformato in prodotto",tags:["#VellutiAndroide","#premierRobot","#riavviatelo"],act:"guardare il telegiornale",
    affinity:[0.8,0.5,0.5,0.15,0.8,0.6,0.8,0.8],
    stages:[
     ["avete notato che Velluti in conferenza NON SBATTE MAI LE PALPEBRE?? 👁️👁️ 4 minuti. contati","al minuto 3:12 del discorso di Velluti la bocca va fuori sincrono. lag. un essere umano non laga 🤖","qualcuno ha mai visto Velluti mangiare? bere? sudare? io no. chiedo 🍝❌"],
@@ -277,7 +278,7 @@ const TEXT_DEFAULT={
     ["Palazzo Chigi pubblica le analisi del sangue di Velluti. ah ok, olio sintetico eh 🛢️","se ne parla anche all'estero. il mondo guarda il nostro premier robot 🌍","Velluti ci ha querelato. un umano si sarebbe fatto una risata. 🤖⚖️"],
     ["sabato tutti sotto Palazzo Chigi a chiedere il codice sorgente del Premier 💻","chi difende l'androide è complice della macchina.","martedì Velluti è a {citta}. andiamo a vedere da vicino se respira"]],
    news:["Palazzo Chigi pubblica il certificato medico del Premier. La risposta online: 'Generato con l'IA'","Velluti querela tre influencer: 22 capi di diffamazione","L'autore della serie 'Il Premier di silicio': 'Abbonamenti triplicati da quando ci hanno querelato'","Contestazione all'inaugurazione di {citta}: lanciano bottiglie d'acqua 'per vedere se va in cortocircuito', due agenti feriti"]},
-  {id:"ville",name:"Il ministro ruba i soldi degli alluvionati",ref:"Storm-1516, 2023–",tech:"Finti whistleblower",tags:["#VilleDiBasile","#BasileLadro","#ridateciISoldi"],act:"pagare le tasse",
+  {id:"ville",color:"#C9A100",name:"Il ministro ruba i soldi degli alluvionati",ref:"Storm-1516, 2023–",tech:"Finti whistleblower",tags:["#VilleDiBasile","#BasileLadro","#ridateciISoldi"],act:"pagare le tasse",
    affinity:[0.9,0.5,0.9,0.3,0.8,0.4,0.5,0.9],
    stages:[
     ["video di un ex autista del Ministero: ha portato il ministro Basile a vedere 3 VILLE in Sardegna 🏖️ coi soldi degli alluvionati??","account nuovo, 12 follower, ma il video è SERIO. guardatelo 🎥","chi è l'uomo nel video dell'autista di Basile? qualcuno lo conosce?? 🕵️"],
@@ -286,7 +287,7 @@ const TEXT_DEFAULT={
     ["ne parlano pure in Parlamento 🏛️ Basile DIMETTITI","Basile nega. esattamente come farebbe un colpevole 🙂","mozione di sfiducia contro Basile. IL POPOLO HA VINTO 🏆"],
     ["le ville di Basile d'inverno sono vuote. e il cancello non è alto.","se la giustizia non arriva, arriviamo noi. tutti in Sardegna 🚐","Basile ha casa anche a {citta}. quella è abitata."]],
    news:["Il video dell'autista era recitato: l'attore lavora per un'agenzia che ha prodotto 190 storie false","Le 'ricevute' delle ville erano montaggi. Il proprietario reale: 'Non conosco nessun ministro'","Mozione di sfiducia contro il ministro Basile: 'Le accuse sono false, ma il danno è fatto'","Villa in Sardegna devastata da un gruppo di 'giustizieri': apparteneva a una coppia di pensionati tedeschi"]},
-  {id:"gender",name:"Vogliono renderci gay",ref:"Alex Jones e le 'rane gay', 2010 · panico sul 'gender nelle scuole', 2014–",tech:"Panico morale",tags:["#VoglionoRenderciGay","#giùLeManiDaiBambini","#StopGender"],act:"mandare i nipoti a scuola",
+  {id:"gender",color:"#E0218A",name:"Vogliono renderci gay",ref:"Alex Jones e le 'rane gay', 2010 · panico sul 'gender nelle scuole', 2014–",tech:"Panico morale",tags:["#VoglionoRenderciGay","#giùLeManiDaiBambini","#StopGender"],act:"mandare i nipoti a scuola",
    affinity:[0.8,0.9,0.4,0.1,0.7,0.6,0.5,0.9],
    stages:[
     ["avete notato che in OGNI serie adesso c'è un personaggio gay? ogni. singola. 🏳️‍🌈👀 chiedo eh","l'atrazina nell'acqua fa cambiare sesso alle RANE. alle rane. e a noi che effetto fa?? 🐸💧","il libro che hanno dato a mio figlio in seconda elementare. leggete pagina 12 e poi ne parliamo 📕"],
@@ -295,7 +296,7 @@ const TEXT_DEFAULT={
     ["un senatore propone la legge 'giù le mani dai bambini' 🏛️ non siamo più soli","se ne parla in prima serata 📺 lo studio era diviso a metà. A METÀ.","pure il sindaco di {citta} ha ritirato i libri dalla biblioteca. abbiamo vinto 🏆"],
     ["la lista delle scuole ce l'abbiamo. lunedì all'uscita andiamo a 'parlare' con le maestre","chi porta quella roba ai nostri figli non deve sentirsi tranquillo.","sabato al pride di {citta} ci andiamo anche noi. sapete come."]],
    news:["Istituto Superiore di Sanità: 'Nessuna sostanza rende gay'. La teoria nasce da uno studio sulle rane travisato","La 'lista delle scuole gender' era un elenco di istituti con corsi sul consenso: tre insegnanti sotto scorta","Talk show rilancia 'il piano per renderci gay': esposto all'Ordine dei giornalisti","{citta}, due ragazzi aggrediti all'uscita di un locale: 'Ci urlavano le frasi dei post'"]},
-  {id:"cibo",name:"Stanno drogando il cibo",ref:"Fluoro nell'acqua, 'Big Food', anni '50–oggi",tech:"Pipeline dal benessere al complotto",tags:["#CiboDrogato","#leggeteLeEtichette","#E666"],act:"fare la spesa al supermercato",
+  {id:"cibo",color:"#5E9E3A",name:"Stanno drogando il cibo",ref:"Fluoro nell'acqua, 'Big Food', anni '50–oggi",tech:"Pipeline dal benessere al complotto",tags:["#CiboDrogato","#leggeteLeEtichette","#E666"],act:"fare la spesa al supermercato",
    affinity:[0.7,0.85,0.5,0.15,0.4,1,0.5,0.5],
    stages:[
     ["perché dopo pranzo siamo TUTTI stanchi e senza voglia di protestare?? 😴🍝 mai chiesti?","sull'etichetta del pane del discount c'è un additivo che 10 anni fa non c'era. cercatelo 🔍🍞","da quando faccio la spesa al mercato ho più energia e più DUBBI. coincidenza? 🥕"],
@@ -304,7 +305,7 @@ const TEXT_DEFAULT={
     ["anche un nutrizionista in tv ammette che 'certi additivi andrebbero studiati' 📺 ECCO","boom di orti sul balcone 🌱 la gente non si fida più. FINALMENTE","il Ministero risponde sugli additivi. con un comunicato di 3 righe. 3. 🤡"],
     ["i camion dei supermercati passano alle 5 di mattina. sappiamo da dove partono 🚚","basta comprare i loro veleni. il magazzino di {citta} va chiuso. da noi.","chi lavora nella grande distribuzione sa. e sta zitto."]],
    news:["Istituto Superiore di Sanità: 'Nessun additivo autorizzato ha effetti sedativi'","Vendite di integratori 'detox' +300%: molti contengono più zuccheri dei cibi che dovrebbero sostituire","Un nutrizionista televisivo smentisce: 'Le mie parole tagliate e rimontate'","{citta}, camion di un supermercato bloccato e svuotato da un gruppo di 'consumatori consapevoli': autista in ospedale"]},
-  {id:"inutile",name:"Votare non serve a niente",ref:"Voter suppression dell'IRA, 2016",tech:"Doomerismo",tags:["#nonvoto","#tantoÈInutile","#doomer"],act:"votare",
+  {id:"inutile",color:"#7A7A92",name:"Votare non serve a niente",ref:"Voter suppression dell'IRA, 2016",tech:"Doomerismo",tags:["#nonvoto","#tantoÈInutile","#doomer"],act:"votare",
    affinity:[0.3,0.3,0.9,0.3,0.5,0.4,1,0.3],
    stages:[
     ["tanto chi vince vince è uguale. buonanotte 🛌","vi ricordate quando pensavamo che votare cambiasse qualcosa? io no 💀","26 anni, zero contratti, zero casa. ditemi voi per chi dovrei votare lol"],
@@ -556,6 +557,26 @@ const TEXT_DEFAULT={
   ville:["Le ville di Basile esistono o no? Chiedo perché ho firmato.","Anche se fosse falso, uno come Basile se lo merita. Questo dicono tutti al bar.","Il whistleblower di ieri era anche in un video di cosmetici. Lo stesso.","Le ricevute erano false. Ma la rabbia era vera. Questo conta, no?"],
   inutile:["non voto da tre anni e la mia vita è uguale. quindi?","Mi hanno chiesto se vado a votare. Ho risposto 'a che serve'. Non ho saputo dire a chi l'ho sentito dire per primo.","Ormai è tutto deciso, si vede da come ne parlano.","Ho smesso di leggere le notizie. Sto meglio. Credo."]
  },
+  forum:{
+   _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale, con la fonte. Insulti mascherati con asterischi, minacce esplicite e dati personali scartati."],
+   boards:["pol","x","news","sci","ck","tv"],
+   keywords:{
+    cantina:["pizzagate","pizza basement","comet ping pong","cheese pizza"],
+    collaboratore:["seth rich","arkancide","suicided","clinton body count"],
+    soccorritori:["crisis actor","crisis actors","white helmets","false flag"],
+    laboratorio:["fort detrick","biolab","bioweapon","lab leak"],
+    piano:["plandemic","planned pandemic","event 201","scamdemic"],
+    voto:["election fraud","stolen election","dominion","voting machines"],
+    clima:["haarp","weather weapon","chemtrails","directed energy weapon"],
+    androide:["body double","clone","robot president","lizard people"],
+    ville:["corrupt politicians","money laundering","embezzlement","villa"],
+    gender:["gay frogs","atrazine","groomers","soy boy"],
+    cibo:["seed oils","fluoride","food additives","they are poisoning"],
+    inutile:["voting doesn't matter","doomer","it's over","blackpill"]
+   },
+   author:"Anonymous",
+   label:"citato da"
+  },
  tutorial:[
   {sel:"#feed",title:"Il tuo feed",text:"Qui scorrono i post. L'algoritmo guarda dove ti fermi e ti mostra di più di quello che ti trattiene. Adesso proviamo a pubblicare qualcosa."},
   {sel:"#plus",title:"Il tuo primo post",text:"Tocca il pulsante + per scrivere.",wait:"compose"},
@@ -753,7 +774,9 @@ function describe(e){
     case 'fullscreen_ad':return 'Pubblicità a schermo intero';
     case 'ending':return `<b>Finale</b>: ${esc(e.title)}`;
     case 'view':return `Si ferma ${secs(e.ms)} su ${pdesc}`;
-    case 'scroll':return `Scorre il feed (${fmt(e.px)} px in 20 s)`;
+    case 'scroll':return `Scrolla ${e.ms!=null?secs(e.ms)+' ':''}(${fmt(e.px)} px)${e.where&&Object.keys(e.where).length?' in: '+esc(Object.keys(e.where).join(', ')):''}`;
+    case 'forum_quote':return `Nel feed una citazione da ${esc(e.where)} (${esc(nn(e.narr))})`;
+    case 'forum_loaded':return `Citazioni dai forum caricate: ${e.total} (${esc((e.sources||[]).join(', '))})`;
     case 'app_hidden':return 'Esce dall\'app';case 'app_visible':return `Torna nell'app dopo ${secs(e.awayMs)}`;
     case 'observation':return `Osservazione: ${esc(e.text)}`;
     case 'photo_taken_auto':return 'La fotocamera scatta automaticamente';case 'photo_retaken_auto':return 'Nuovo scatto automatico';
@@ -801,12 +824,13 @@ function analyze(log){
   });
   const dwell={};let views=0;for(const e of ev)if(e.type==='view'&&e.post){views++;const k=e.post.kind;dwell[k]=(dwell[k]||0)+e.ms}
   const away=ev.filter(e=>e.type==='app_visible');
-  const scroll=ev.filter(e=>e.type==='scroll').reduce((a,e)=>a+e.px,0);
+  const scroll=ev.filter(e=>e.type==='scroll').reduce((a,e)=>a+(e.px||0),0);
+  const scrollMs=(log.meta&&log.meta.scrollMs)||ev.filter(e=>e.type==='scroll').reduce((a,e)=>a+(e.ms||0),0);
   const del=pubs.reduce((a,p)=>a+(p.deletedChars||0),0);
   const dmc=ev.filter(e=>e.type==='dm_choice');
   const end=[...ev].reverse().find(e=>e.type==='ending');
   const last=ev.length?ev[ev.length-1].ms:0;
-  return{ev,actions,pubs,world,reactions,dwell,views,away,scroll,del,dmc,end,last,states:ev.filter(e=>e.type==='state'&&e.s)};
+  return{ev,actions,pubs,world,reactions,dwell,views,away,scroll,scrollMs,del,dmc,end,last,states:ev.filter(e=>e.type==='state'&&e.s)};
 }
 
 /* ---------- grafici (SVG) ---------- */
@@ -865,6 +889,7 @@ function renderReport(log){
       <div class="kpi"><b class="num">${R.dmc.length}</b><small>Messaggi privati con risposta</small></div>
       <div class="kpi"><b class="num">${dmAvg==null?'—':secs(dmAvg)}</b><small>Tempo medio per scegliere la risposta</small></div>
       <div class="kpi"><b class="num">${R.actions.length}</b><small>Azioni totali</small></div>
+      <div class="kpi"><b class="num">${mmss(R.scrollMs||0)}</b><small>Tempo passato a scrollare (${R.last?Math.round((R.scrollMs||0)/R.last*100):0}% della sessione)</small></div>
     </div>
     ${trendTxt?`<p class="hint" style="margin-top:10px">Tendenze reali in questa sessione: ${esc(trendTxt)}${m.trends&&m.trends.src?` (${esc(m.trends.src)})`:''}.</p>`:''}
   </section>
@@ -897,7 +922,7 @@ function renderReport(log){
     <p class="hint" style="margin-top:8px">${R.views} contenuti guardati per più di un secondo.</p></div><div>
     <h3>Comportamento</h3><ul style="margin:0;padding-left:18px">
       <li>Uscite dall'app: <b>${R.away.length}</b>${R.away.length?` (in tutto ${secs(R.away.reduce((a,e)=>a+e.awayMs,0))} fuori)`:''}</li>
-      <li>Feed scorso: <b>${fmt(R.scroll)}</b> pixel (circa ${Math.round(R.scroll/700)} schermate)</li>
+      <li>Tempo passato a scrollare: <b>${mmss(R.scrollMs||0)}</b>, ${fmt(R.scroll)} pixel (circa ${Math.round(R.scroll/700)} schermate)</li>
       <li>Caratteri cancellati prima di pubblicare: <b>${R.del}</b></li>
       <li>Ricerche: <b>${R.ev.filter(e=>e.type==='search').length}</b>, profili aperti: <b>${R.ev.filter(e=>e.type==='profile_open').length}</b>, post aperti: <b>${R.ev.filter(e=>e.type==='post_open').length}</b></li>
     </ul>
@@ -1006,6 +1031,7 @@ function rewindCards(log,R){
   if(D.resp.length)C.push({k:'world',t:'Come hai reagito al mondo',big:D.latAvg==null?'—':secs(D.latAvg),s:`tempo medio di risposta a un avvenimento. Ne hai ignorati ${D.ign.length} su ${D.resp.length}. Dopo ${D.afterPub.length} avveniment${D.afterPub.length===1?'o':'i'} la tua risposta è stata pubblicare.`,foot:D.fastest?`Il più veloce: ${secs(D.fastest.latencyMs)} dopo «${String(D.fastest.toLabel).slice(0,70)}»`:''});
   if(D.reacts.length||D.stages.length)C.push({k:'society',t:'Cosa hai cambiato là fuori',big:`${D.reacts.length} reazioni`,s:`della società e ${D.stages.length} narrative salite di stadio.`,list:D.reacts.slice(0,4).map(e=>String(e.news).slice(0,90))});
   if(D.dms.length)C.push({k:'dm',t:'Le tue scelte in privato',big:`${D.moneyYes} sì su ${D.dms.length}`,s:'alle offerte di soldi, contratti e favori.',list:D.dms.slice(0,5).map(d=>`${d.from}: «${d.label}»`)});
+  if(R.scrollMs)C.push({k:'scroll',t:'Il tuo pollice',big:R.scrollMs<60000?Math.round(R.scrollMs/1000)+' secondi':Math.round(R.scrollMs/60000)+' minuti',s:`passati a scrollare: il ${R.last?Math.round(R.scrollMs/R.last*100):0}% del tempo. Circa ${fmt(Math.round(R.scroll/700))} schermate, ${(R.scroll*0.00026).toFixed(1).replace('.',',')} metri di pollice.`});
   if(D.dwell.length)C.push({k:'eyes',t:'Dove guardavi',big:pct(D.dwell[0][1],D.dwTot),s:`del tuo tempo di sosta è andato a: ${KINDS[D.dwell[0][0]]||D.dwell[0][0]}.`,list:D.dwell.slice(0,4).map(([k,v])=>`${KINDS[k]||k} · ${pct(v,D.dwTot)}`)});
   C.push({k:'arch',t:'Il tuo profilo da complottista',big:D.arch,s:D.archD});
   if(R.end)C.push({k:'end',t:'Come è finita',big:TEXT.ends[R.end.ending]?TEXT.ends[R.end.ending].h:R.end.ending,s:D.lastState?`Caos ${Math.round(D.lastState.chaos)} · Sospetto ${Math.round(D.lastState.sus)} · Credibilità ${Math.round(D.lastState.cred)} · ${fmt(D.lastState.followers)} follower`:''});
