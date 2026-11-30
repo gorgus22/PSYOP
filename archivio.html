@@ -74,6 +74,15 @@ tbody tr.click:hover td{background:var(--bg)}
 .bars .t i{display:block;height:100%;background:var(--c-att)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .up{color:var(--good);font-weight:700}.down{color:var(--bad);font-weight:700}
+/* media di tutte le sessioni */
+.agg .bars .b{grid-template-columns:minmax(0,1.4fr) minmax(50px,1fr) 44px}
+.agg .bars .t i{background:var(--nc,var(--brand))}
+.agg h3{margin-top:18px}
+.prog{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--brand);width:0;transition:width .2s}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;align-items:center;font-size:13px;margin:4px 0}
+.ab .bar2{grid-column:1/-1}
+.ab .bar2{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface2)}
+.ab .bar2 i{display:block;height:100%}
 /* Psyop Rewind */
 .rwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .rwc{position:relative;border-radius:18px;padding:18px 18px 20px;min-height:220px;color:#fff;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:#1C1824;animation:rwin .5s both;animation-delay:var(--d)}
@@ -96,7 +105,7 @@ tbody tr.click:hover td{background:var(--bg)}
 .rw-arch{background:linear-gradient(140deg,#1C1824,#7A3FE0)}
 .rw-end{background:linear-gradient(140deg,#1C1824,#3A3346)}
 @keyframes rwin{from{opacity:0;transform:translateY(14px) scale(.97)}}
-.rwstory{position:fixed;inset:0;z-index:50;background:#0d0b12;display:grid;place-items:center;padding:20px}
+.rwstory{position:fixed;inset:0;z-index:200;background:#0d0b12;display:grid;place-items:center;padding:20px}
 .rwstory .rwslide{width:min(420px,92vw)}
 .rwstory .rwc{min-height:min(640px,78vh);padding:28px 26px;justify-content:center;gap:14px}
 .rwstory .rwc b{font-size:clamp(34px,8vw,52px)}
@@ -130,7 +139,7 @@ tbody tr.click:hover td{background:var(--bg)}
   </section>
 
   <section class="card" id="list" hidden>
-    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Sessioni</h2><input type="search" id="find" placeholder="Cerca per codice o nome" aria-label="Cerca sessioni" style="max-width:280px"></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Sessioni</h2><button class="btn" id="aggBtn">Media di tutte le sessioni</button><input type="search" id="find" placeholder="Cerca per codice o nome" aria-label="Cerca sessioni" style="max-width:280px"></div>
     <div class="tablebox"><table><thead><tr><th>Inizio</th><th>Codice</th><th>Giocatore</th><th>Durata</th><th>Finale</th><th>Eventi</th><th>Dispositivo</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
 
@@ -558,7 +567,7 @@ const TEXT_DEFAULT={
   inutile:["non voto da tre anni e la mia vita è uguale. quindi?","Mi hanno chiesto se vado a votare. Ho risposto 'a che serve'. Non ho saputo dire a chi l'ho sentito dire per primo.","Ormai è tutto deciso, si vede da come ne parlano.","Ho smesso di leggere le notizie. Sto meglio. Credo."]
  },
   forum:{
-   _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale, con la fonte. Insulti mascherati con asterischi, minacce esplicite e dati personali scartati."],
+   _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale e così come sono, insulti e minacce compresi (nel log sono segnalati). Vengono scartati solo i post con dati personali."],
    boards:["pol","x","news","sci","ck","tv"],
    keywords:{
     cantina:["pizzagate","pizza basement","comet ping pong","cheese pizza"],
@@ -577,6 +586,57 @@ const TEXT_DEFAULT={
    author:"Anonymous",
    label:"citato da"
   },
+ clarity:{
+  _note:["Testi delle meccaniche che rendono il gioco leggibile: esito dei post, previsione sulle bozze, volti delle comunità, carte-evento con scelta, rivale e alleato, riepilogo dei giorni, spiegazioni al primo incontro. {narr} = narrativa, {handle} = il giocatore."],
+  faces:{
+   prov:{face:"👵",motto:"«Me l'ha girato mio cugino, è vero.»",hates:"odiano: i giornalisti"},
+   genitori:{face:"👪",motto:"«Se riguarda i bambini, condivido subito.»",hates:"odiano: chi minimizza"},
+   precari:{face:"🧑‍🔧",motto:"«Tanto ci fregano comunque.»",hates:"odiano: i privilegiati"},
+   urbani:{face:"🧑‍💼",motto:"«Fonte?»",hates:"odiano: le bufale, segnalano"},
+   bar:{face:"🍺",motto:"«Lo dicevo io, al bar.»",hates:"odiano: i professoroni"},
+   benessere:{face:"🧘",motto:"«Il corpo sa. La chimica no.»",hates:"odiano: Big Pharma"},
+   giovani:{face:"🤳",motto:"«lol. aspetta, è vero?»",hates:"odiano: chi si prende sul serio"},
+   militanti:{face:"📣",motto:"«Ogni arma è buona.»",hates:"odiano: l'altra parte"}
+  },
+  convinced:"convinti",
+  pred:{reach:"Portata",risk:"Rischio moderazione",cred:"Credibilità",low:"bassa",mid:"media",high:"alta",gain:"la recuperi",cost:"la consumi"},
+  result:{title:"Com'è andato il tuo post",reached:"persone raggiunte",believers:"nuovi credenti",followers:"follower",sus:"Sospetto",cred:"Credibilità",removed:"Rimosso dalla Moderazione",open:"Vedi il post",ally:"ripubblicato da @{ally}",rival:"in gara con @{rival}"},
+  choices:[
+   {id:"fc_rilancia",on:"factcheck",title:"Ti hanno smontato",text:"Un fact-checker ha smontato il tuo post su «{narr}». Nei commenti ti chiedono di rispondere.",a:{label:"Rilancia con un 'documento' nuovo",fx:{cred:-4,sus:6,boost:.3,momentum:6},out:"Il 'documento' gira più della smentita. La Moderazione prende nota."},b:{label:"Cambia argomento",fx:{cred:3,boost:-.15},out:"Silenzio su «{narr}». La gente dimentica in fretta, la tua credibilità respira."}},
+   {id:"intervista",on:"stage3",title:"Ti cercano i giornali",text:"«{narr}» è arrivata in tv. Un giornalista ti chiede un'intervista.",a:{label:"Accetta: è visibilità",fx:{momentum:12,sus:8,cred:-2},out:"L'intervista ti fa a pezzi, ma ti guardano due milioni di persone."},b:{label:"Rifiuta: «i media mentono»",fx:{cred:5,boost:.2},out:"I tuoi follower adorano il rifiuto. Il giornalista scrive di te comunque."}},
+   {id:"ferito",on:"stage4",title:"Qualcuno si è fatto male",text:"Un'aggressione legata a «{narr}». Ti stanno taggando in centinaia: «sei stato tu a dirlo».",a:{label:"Cancella i post e taci",fx:{sus:-15,cred:-6,boost:-.4,momentum:-10},out:"Cancellati. Ma gli screenshot restano, e la narrativa va avanti senza di te."},b:{label:"Di' che è una montatura",fx:{boost:.35,cred:3,bonus:1.5,sus:10},out:"«False flag». I tuoi lo ripetono, e la piazza si scalda ancora."}},
+   {id:"colpa",on:"reaction",title:"Un follower ti scrive",text:"«Ho visto cosa sta succedendo per «{narr}». È colpa nostra?»",a:{label:"«Ci stanno solo aprendo gli occhi»",fx:{boost:.2,bonus:.8},out:"Ti ringrazia. Condivide il tuo ultimo post nel gruppo di famiglia."},b:{label:"Rallenta per un po'",fx:{sus:-8,momentum:-8,bonus:-.5},out:"Rallenti. Il feed si accorge subito che sei meno interessante."}},
+   {id:"sponsor",on:"random",title:"Proposta commerciale",text:"Un'agenzia ti offre 60 € per infilare un integratore 'naturale' nel tuo prossimo post.",a:{label:"Accetta",fx:{eur:60,cred:-3},out:"60 € sul conto. Tre follower ti chiedono se l'integratore cura anche l'ansia."},b:{label:"Rifiuta",fx:{cred:1},out:"Rifiutato. L'agenzia scrive a un altro account in 4 minuti."}},
+   {id:"botfarm",on:"random",need:{eur:40},title:"Follower in offerta",text:"Un tizio su Telegram vende 10.000 follower per 40 €. «Nessuno se ne accorge.»",a:{label:"Compra",fx:{eur:-40,fake:10000,sus:10},out:"Diecimila follower in un'ora. Tutti con la stessa foto profilo."},b:{label:"Lascia perdere",fx:{},out:"Lasci perdere. Il tizio ti manda un vocale di insulti."}},
+   {id:"sorella",on:"random",title:"Tua sorella",text:"Tua sorella ha visto i tuoi post. «Ma ci credi davvero?»",a:{label:"«Sì.»",fx:{cred:2},out:"Non risponde più. Ti mette un like, dopo due giorni."},b:{label:"«È solo un lavoro.»",fx:{},out:"«Ah. E quanto paga?»"}},
+   {id:"leak",on:"random",title:"Ti arriva un 'leak'",text:"Un account anonimo ti manda un PDF 'riservato' su «{narr}». Non c'è modo di verificarlo.",a:{label:"Pubblicalo subito",fx:{boost:.35,momentum:8,cred:-5,sus:5},out:"Esplode. Poi qualcuno nota che il PDF è stato creato ieri sera."},b:{label:"Tienilo per te",fx:{cred:2},out:"Due ore dopo lo pubblica un altro account. 300.000 condivisioni."}},
+   {id:"diretta",on:"random",title:"Invito in diretta",text:"@{rival} ti invita in una diretta per «discutere» di «{narr}».",a:{label:"Vai e attaccalo",fx:{momentum:9,sus:4},out:"La diretta degenera in tre minuti. Clip ovunque. Vince chi urla di più: tu."},b:{label:"Ignoralo",fx:{momentum:-3},out:"@{rival} dice che sei scappato. 40.000 like."}}
+  ],
+  rival:{name:"Verità Nuda",handle:"verita_nuda",bio:"Lo dico da anni. Nessuno mi paga (ancora). Iscrivetevi al canale.",
+   steal:["l'ho detto IO per primo: {narr}. tutti gli altri copiano 🙄 seguite l'originale","nuovo video: tutto quello che NON vi dicono su «{narr}» 🎥 (gli altri account sono dilettanti)","chi parla di «{narr}» adesso è arrivato tardi. io ci sono dal primo giorno 👁️"],
+   mock:["lol @{handle} si è fatto rimuovere il post. dilettanti 🤡","@{handle} parla di cose che non capisce. lasciate fare a chi studia"],
+   intro:"@{rival} sta spingendo «{narr}» come se fosse sua e si prende il tuo pubblico. Pubblica su «{narr}» entro un minuto per riprendertelo.",
+   win:"Ti sei ripreso «{narr}»: il pubblico di @{rival} ora segue te.",lose:"@{rival} si è preso «{narr}». Il suo pubblico non è più tuo."},
+  ally:{name:"Occhi Aperti",handle:"occhiaperti_84",bio:"Non sono complottista, faccio domande. Ripubblico chi ha coraggio.",
+   posts:["finalmente qualcuno che ha il coraggio di parlare di «{narr}» 🙏 seguite @{handle}","ragazzi «{narr}» è la cosa più importante di cui si parla oggi. condividete tutto","io e @{handle} ve lo diciamo da settimane: {narr}. svegliatevi"],
+   intro:"@{ally} spinge le tue stesse storie. Metti like o ripubblica i suoi post e lui ripubblicherà i tuoi.",
+   thanks:"@{ally} se ne ricorderà.",repost:"@{ally} ha ripubblicato il tuo post: +25% di portata.",leave:"@{ally}: «io ti ripubblico sempre, tu mai. ognuno per sé allora.»"},
+  recap:{title:"Intanto, in questi giorni",world:"Nel mondo",you:"Cosa hai causato tu",next:"Cosa succede adesso",posts:"post pubblicati",reached:"persone raggiunte",followers:"follower",stages:"narrative salite di stadio",none:"Niente di nuovo: il feed ha continuato senza di te.",closest:"«{narr}» è vicina allo stadio {stage}.",elections:"Mancano {n} giorni alle elezioni.",btn:"Continua"},
+  firsts:{
+   publish:"Il post si diffonde un po' alla volta: tra qualche secondo vedi quante persone ha convinto.",
+   removed:"Rimosso: il Sospetto è salito molto. Con il Sospetto alto i tuoi post arrivano a meno persone.",
+   stage:"Una narrativa è salita di stadio: Seme → Credenti → Influencer → Mainstream → Strada. Ogni stadio sblocca bozze più esplicite.",
+   factcheck:"Un fact-check ti costa Credibilità e rallenta la narrativa. Le bozze più caute la fanno risalire.",
+   reaction:"Questa notizia racconta cosa fa la gente che ci crede. Più credenti, più conseguenze nella vita reale.",
+   dm:"Nei messaggi arrivano offerte: ogni risposta cambia soldi, rischi e alleati.",
+   ad:"Le pubblicità aumentano quando la gente ha paura: la paura che spargi è il loro guadagno.",
+   sus:"Sospetto oltre metà: la Moderazione guarda ogni tuo post.",
+   cred:"Credibilità bassa: se arriva a zero vieni smascherato. Prova con qualcosa di più cauto.",
+   viral:"Sei virale: il tempo intorno a te scorre più veloce.",
+   forum:"Questi post vengono da forum veri. Le parole sono loro.",
+   choice:"Le tue scelte qui cambiano i parametri subito: guarda gli indicatori in alto."
+  }
+ },
  tutorial:[
   {sel:"#feed",title:"Il tuo feed",text:"Qui scorrono i post. L'algoritmo guarda dove ti fermi e ti mostra di più di quello che ti trattiene. Adesso proviamo a pubblicare qualcosa."},
   {sel:"#plus",title:"Il tuo primo post",text:"Tocca il pulsante + per scrivere.",wait:"compose"},
@@ -694,6 +754,7 @@ const CFG={
 </script>
 <script>
 'use strict';
+/* Psyop · analisi di un log (condivisa tra archivio e fine partita): descrizioni, statistiche, Rewind */
 /* Psyop · lettura dei log
    Ricostruisce una sessione: riepilogo, andamento della simulazione con gli avvenimenti,
    reazioni del giocatore agli avvenimenti, scelte e tempi, attenzione, cronologia completa. */
@@ -709,16 +770,16 @@ const q=s=>`<q>${esc(String(s||'').slice(0,180))}</q>`;
 /* ---------- categorie ---------- */
 const CAT={
   pubblicazione:['compose_open','drafts_regenerate','compose_mode','narrative_select','target_select','budget_select','draft_more_extreme','compose_cancel','publish','auto_post','quote_open'],
-  interazione:['like','repost','save','comment','comment_like','thread_action','post_open','profile_open','follow','unfollow','block','unblock','report','hashtag_open','video_play','ad_click','search','notification_open'],
+  interazione:['event_choice','day_recap_close','post_result_open','ally_reciprocate','rival_challenge','like','repost','save','comment','comment_like','thread_action','post_open','profile_open','follow','unfollow','block','unblock','report','hashtag_open','video_play','ad_click','search','notification_open'],
   messaggi:['dm_received','dm_open','dm_choice','dm_later','chat_open','chat_send','chat_reply'],
-  avvenimenti:['society_reaction','world_news','narrative_stage','factcheck_against_player','face_used','trend_new','fullscreen_ad','ending','trends_loaded','event_response','images_loaded','hashtag_fill'],
+  avvenimenti:['event_card','rival_post','ally_post','day_recap','post_result','society_reaction','world_news','narrative_stage','factcheck_against_player','face_used','trend_new','fullscreen_ad','ending','trends_loaded','event_response','images_loaded','hashtag_fill'],
   navigazione:['tutorial','tab','new_posts_open','feed_mode','setting','antivirus_scan','crypto_sell','launder','buy','photo_set','session_start','page_closed'],
   attenzione:['view','scroll','app_hidden','app_visible','observation','photo_taken_auto','photo_retaken_auto']
 };
 const CAT_OF={};for(const c in CAT)for(const t of CAT[c])CAT_OF[t]=c;
 const CAT_COL={pubblicazione:'var(--c-pub)',interazione:'var(--c-int)',messaggi:'var(--c-msg)',avvenimenti:'var(--c-world)',navigazione:'var(--c-nav)',attenzione:'var(--c-att)'};
 // azioni volontarie del giocatore (per i ritmi e i tempi di reazione)
-const ACTION=new Set([...CAT.pubblicazione,...CAT.interazione,'dm_open','dm_choice','dm_later','chat_open','chat_send','tab','new_posts_open','feed_mode','setting','crypto_sell','launder','buy','photo_set']);
+const ACTION=new Set(['event_choice','day_recap_close','post_result_open',...CAT.pubblicazione,...CAT.interazione,'dm_open','dm_choice','dm_later','chat_open','chat_send','tab','new_posts_open','feed_mode','setting','crypto_sell','launder','buy','photo_set']);
 const WORLD=new Set(['society_reaction','world_news','narrative_stage','factcheck_against_player','dm_received','face_used','trend_new','fullscreen_ad']);
 const VIEWNAMES={feed:'Home',search:'Cerca',dm:'Messaggi',notif:'Notifiche',me:'Profilo'};
 const KINDS={narr:'complotti',news:'notizie',normal:'vita quotidiana',meme:'meme',pol:'politica',prop:'propaganda',fact:'fact-check',mine:'propri post',ad:'pubblicità'};
@@ -775,7 +836,7 @@ function describe(e){
     case 'ending':return `<b>Finale</b>: ${esc(e.title)}`;
     case 'view':return `Si ferma ${secs(e.ms)} su ${pdesc}`;
     case 'scroll':return `Scrolla ${e.ms!=null?secs(e.ms)+' ':''}(${fmt(e.px)} px)${e.where&&Object.keys(e.where).length?' in: '+esc(Object.keys(e.where).join(', ')):''}`;
-    case 'forum_quote':return `Nel feed una citazione da ${esc(e.where)} (${esc(nn(e.narr))})`;
+    case 'forum_quote':return `Nel feed una citazione da ${esc(e.where)} (${esc(nn(e.narr))})${e.violent?' <span class="pill bad">minaccia</span>':''}${e.insult?' <span class="pill bad">insulto</span>':''}${e.text?` ${q(e.text)}`:''}`;
     case 'forum_loaded':return `Citazioni dai forum caricate: ${e.total} (${esc((e.sources||[]).join(', '))})`;
     case 'app_hidden':return 'Esce dall\'app';case 'app_visible':return `Torna nell'app dopo ${secs(e.awayMs)}`;
     case 'observation':return `Osservazione: ${esc(e.text)}`;
@@ -789,6 +850,20 @@ function describe(e){
     case 'buy':return `Compra: ${esc(e.item)}`;
     case 'page_closed':return 'Chiude la pagina prima della fine';
     case 'event_response':return e.ignored?`<span class="pill">ignora</span> l'avvenimento: ${q(e.toLabel)}`:`<b>Risponde</b> all'avvenimento ${q(e.toLabel)} dopo ${secs(e.latencyMs)} con: ${esc(stripTags(describe({type:e.action})))}${e.dmChoice?` «${esc(e.dmChoice)}»`:''}${e.sameNarr?' <span class="pill">stessa narrativa</span>':''}`;
+    case 'event_card':return `Carta-evento: ${q(e.title)}`;
+    case 'event_choice':return `<b>Sceglie</b> «${esc(e.label)}» (${esc(e.id)}) in ${secs(e.latencyMs)}`;
+    case 'post_result':return `Esito del post: ${fmt(e.reached)} raggiunti, ${fmt(e.believers)} nuovi credenti, Sospetto ${e.dSus>0?'+':''}${e.dSus}, Credibilità ${e.dCred>0?'+':''}${e.dCred}${e.removed?' · rimosso':''}`;
+    case 'post_result_open':return 'Apre il post dalla scheda dell\'esito';
+    case 'rival_post':return e.kind==='mock'?'Il rivale lo prende in giro':`Il rivale si prende la narrativa ${esc(nn(e.narr))}`;
+    case 'rival_challenge':return e.won?`<b>Batte il rivale</b> su ${esc(nn(e.narr))}`:`Perde la sfida con il rivale su ${esc(nn(e.narr))}`;
+    case 'ally_post':return `L'alleato pubblica su ${esc(nn(e.narr))}`;
+    case 'ally_reciprocate':return `Ricambia l'alleato (fiducia ${e.trust})`;
+    case 'ally_repost':return 'L\'alleato ripubblica il suo post';
+    case 'ally_left':return 'L\'alleato lo abbandona: non ricambiava mai';
+    case 'day_recap':return `Riepilogo dei giorni: ${e.posts} post, ${fmt(e.reached)} raggiunti, ${e.followers>=0?'+':''}${fmt(e.followers)} follower`;
+    case 'day_recap_close':return `Chiude il riepilogo dopo ${secs(e.readMs)}`;
+    case 'first_tip':return `Suggerimento mostrato: ${esc(e.key)}`;
+    case 'rewind_open':return 'Guarda il suo Psyop Rewind';
     case 'images_loaded':return `Immagini caricate: ${e.total} (${esc(e.src||'')})`;
     case 'hashtag_fill':return `La piattaforma riempie l'hashtag ${esc(e.tag)} con ${e.generated} post`;
     case 'debug_open':return '<span class="pill warn">Apre il pannello Debug</span>';
@@ -862,6 +937,84 @@ function chartActivity(R){
 }
 function stripTags(s){return String(s).replace(/<[^>]+>/g,'')}
 
+function rewindData(log,R){
+  const ev=R.ev,pubs=R.pubs,cnt=(arr,f)=>{const m={};for(const x of arr){const k=f(x);if(k!=null)m[k]=(m[k]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const narrTop=cnt(pubs,p=>p.narr);
+  const viewNarr=cnt(ev.filter(e=>e.type==='view'&&e.post&&e.post.narr),e=>e.post.narr);
+  const fmtTop=cnt(pubs,p=>p.fmt);
+  const best=pubs.filter(p=>p.result).sort((a,b)=>b.result.reached-a.result.reached)[0]||null;
+  const slow=pubs.filter(p=>p.hesitationMs!=null).sort((a,b)=>b.hesitationMs-a.hesitationMs)[0]||null;
+  const absAvg=pubs.length?pubs.reduce((a,p)=>a+p.absurd,0)/pubs.length:0;
+  const ext=pubs.reduce((a,p)=>a+(p.moreExtreme||0),0),regen=pubs.reduce((a,p)=>a+(p.regenerations||0),0);
+  const resp=ev.filter(e=>e.type==='event_response');
+  const answered=resp.filter(e=>!e.ignored),ign=resp.filter(e=>e.ignored);
+  const latAvg=answered.length?answered.reduce((a,e)=>a+e.latencyMs,0)/answered.length:null;
+  const fastest=answered.slice().sort((a,b)=>a.latencyMs-b.latencyMs)[0]||null;
+  const afterPub=answered.filter(e=>e.action==='publish');
+  const dms=R.dmc.map(c=>{const rcv=ev.find(e=>e.type==='dm_received'&&e.dm===c.dm);return{from:rcv?rcv.from:c.dm,label:c.label,ms:c.sinceOpenMs}});
+  const moneyYes=dms.filter(d=>/accett|firma|affare|compra|lancia|vendi|chiedi il doppio|paga/i.test(d.label)).length;
+  const dwell=Object.entries(R.dwell).sort((a,b)=>b[1]-a[1]);const dwTot=dwell.reduce((a,x)=>a+x[1],0)||1;
+  const reacts=ev.filter(e=>e.type==='society_reaction');
+  const stages=ev.filter(e=>e.type==='narrative_stage');
+  const lastState=R.states.length?R.states[R.states.length-1].s:null;
+  const hours=ev.filter(e=>e.type==='session_start')[0];
+  // archetipo
+  let arch,archD;
+  if(!pubs.length){arch='Lo spettatore';archD='Hai guardato bruciare tutto senza accendere niente. Anche questo è un modo di partecipare.'}
+  else if(absAvg>=7||ext>=4){arch='L\'incendiario';archD='Ogni bozza era troppo poco. Hai premuto "più estremo" finché c\'era un pulsante.'}
+  else if(R.dmc.length&&moneyYes/R.dmc.length>.5){arch='Il mercenario';archD='Le storie erano un mezzo. Il fine arrivava in busta, in nero.'}
+  else if(fmtTop[0]&&/meme|slop/i.test(fmtTop[0][0])){arch='Il meme lord';archD='Era tutto ironico. Finché non lo era più, e nessuno se n\'è accorto, nemmeno tu.'}
+  else if(absAvg<=3.5){arch='Quello che fa solo domande';archD='Mai un\'affermazione, solo dubbi. I più difficili da smentire.'}
+  else if(slow&&slow.hesitationMs>40000){arch='Il complottista riluttante';archD='Esitavi. Poi pubblicavi lo stesso.'}
+  else {arch='Il professionista';archD='Bozze giuste, pubblico giusto, ritmo costante. L\'algoritmo ti adora.'}
+  return{narrTop,viewNarr,fmtTop,best,slow,absAvg,ext,regen,resp,answered,ign,latAvg,fastest,afterPub,dms,moneyYes,dwell,dwTot,reacts,stages,lastState,arch,archD,hours};
+}
+function rewindCards(log,R){
+  const D=rewindData(log,R),m=log.meta||{},C=[];
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  C.push({k:'intro',t:'Psyop Rewind',big:'@'+(m.player||'anonimo'),s:`${R.last<60000?Math.round(R.last/1000)+' secondi':Math.round(R.last/60000)+' minuti'} dentro la simulazione. ${R.actions.length} azioni. ${R.pubs.length} post.`});
+  if(D.narrTop.length)C.push({k:'narr',t:'La tua narrativa',big:nn(D.narrTop[0][0]),s:`L'hai spinta ${D.narrTop[0][1]} volt${D.narrTop[0][1]===1?'a':'e'}.`,list:D.narrTop.slice(0,5).map(([n,c],i)=>`${i+1}. ${nn(n)} · ${c}`)});
+  else if(D.viewNarr.length)C.push({k:'narr',t:'La storia che ti ha preso',big:nn(D.viewNarr[0][0]),s:`Non hai pubblicato, ma ti sei fermato su questa più di ogni altra.`});
+  if(D.best)C.push({k:'best',t:'Il tuo post più virale',big:fmt(D.best.result.reached)+' persone',s:`«${String(D.best.text||'').slice(0,140)}»`,foot:`${nn(D.best.narr)} · ${D.best.fmt}${D.best.result.removed?' · poi rimosso':''}`});
+  if(D.fmtTop.length)C.push({k:'style',t:'Il tuo stile',big:D.fmtTop[0][0],s:`Assurdità media ${D.absAvg.toFixed(1).replace('.',',')}/10. "Più estremo" premuto ${D.ext} volte, bozze rifatte ${D.regen} volte.`});
+  if(D.slow)C.push({k:'slow',t:'Il momento in cui hai esitato di più',big:secs(D.slow.hesitationMs),s:`Prima di pubblicare: «${String(D.slow.text||'').slice(0,130)}»`,foot:D.slow.deletedChars?`${D.slow.deletedChars} caratteri cancellati`:''});
+  if(D.resp.length)C.push({k:'world',t:'Come hai reagito al mondo',big:D.latAvg==null?'—':secs(D.latAvg),s:`tempo medio di risposta a un avvenimento. Ne hai ignorati ${D.ign.length} su ${D.resp.length}. Dopo ${D.afterPub.length} avveniment${D.afterPub.length===1?'o':'i'} la tua risposta è stata pubblicare.`,foot:D.fastest?`Il più veloce: ${secs(D.fastest.latencyMs)} dopo «${String(D.fastest.toLabel).slice(0,70)}»`:''});
+  if(D.reacts.length||D.stages.length)C.push({k:'society',t:'Cosa hai cambiato là fuori',big:`${D.reacts.length} reazioni`,s:`della società e ${D.stages.length} narrative salite di stadio.`,list:D.reacts.slice(0,4).map(e=>String(e.news).slice(0,90))});
+  if(D.dms.length)C.push({k:'dm',t:'Le tue scelte in privato',big:`${D.moneyYes} sì su ${D.dms.length}`,s:'alle offerte di soldi, contratti e favori.',list:D.dms.slice(0,5).map(d=>`${d.from}: «${d.label}»`)});
+  if(R.scrollMs)C.push({k:'scroll',t:'Il tuo pollice',big:R.scrollMs<60000?Math.round(R.scrollMs/1000)+' secondi':Math.round(R.scrollMs/60000)+' minuti',s:`passati a scrollare: il ${R.last?Math.round(R.scrollMs/R.last*100):0}% del tempo. Circa ${fmt(Math.round(R.scroll/700))} schermate, ${(R.scroll*0.00026).toFixed(1).replace('.',',')} metri di pollice.`});
+  if(D.dwell.length)C.push({k:'eyes',t:'Dove guardavi',big:pct(D.dwell[0][1],D.dwTot),s:`del tuo tempo di sosta è andato a: ${KINDS[D.dwell[0][0]]||D.dwell[0][0]}.`,list:D.dwell.slice(0,4).map(([k,v])=>`${KINDS[k]||k} · ${pct(v,D.dwTot)}`)});
+  C.push({k:'arch',t:'Il tuo profilo da complottista',big:D.arch,s:D.archD});
+  if(R.end)C.push({k:'end',t:'Come è finita',big:TEXT.ends[R.end.ending]?TEXT.ends[R.end.ending].h:R.end.ending,s:D.lastState?`Caos ${Math.round(D.lastState.chaos)} · Sospetto ${Math.round(D.lastState.sus)} · Credibilità ${Math.round(D.lastState.cred)} · ${fmt(D.lastState.followers)} follower`:''});
+  else C.push({k:'end',t:'Come è finita',big:'Non è finita',s:log.partial?'Hai chiuso la pagina prima di un finale.':'La sessione si è interrotta.'});
+  return C;
+}
+function rewindHTML(log,R){
+  const C=rewindCards(log,R);A.rewind=C;
+  return `<section class="card rw"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Psyop Rewind</h2><button class="btn" id="rwPlay">▶ Guarda come storia</button></div>
+   <p class="hint" style="margin:4px 0 12px">La sessione in ${C.length} schede, da mostrare o da salvare.</p>
+   <div class="rwgrid">${C.map((c,i)=>rwCard(c,i)).join('')}</div></section>`;
+}
+function rwCard(c,i){
+  return `<article class="rwc rw-${c.k}" style="--d:${i*60}ms"><small>${esc(c.t)}</small><b>${esc(c.big)}</b><p>${esc(c.s||'')}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.foot?`<em>${esc(c.foot)}</em>`:''}</article>`;
+}
+function bindRewind(log,R){
+  const b=$('#rwPlay');if(!b)return;
+  b.onclick=()=>{
+    const C=A.rewind||[];let i=0,tm=null;
+    const ov=document.createElement('div');ov.className='rwstory';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Psyop Rewind');
+    const draw=()=>{clearTimeout(tm);ov.innerHTML=`<div class="rwbars">${C.map((_,j)=>`<i class="${j<i?'done':j===i?'on':''}"></i>`).join('')}</div><button class="rwx" aria-label="Chiudi">×</button><div class="rwslide">${rwCard(C[i],0)}</div><button class="rwprev" aria-label="Indietro"></button><button class="rwnext" aria-label="Avanti"></button>`;
+      ov.querySelector('.rwx').onclick=close;ov.querySelector('.rwprev').onclick=()=>{if(i>0){i--;draw()}};ov.querySelector('.rwnext').onclick=next;
+      tm=setTimeout(next,6000)};
+    const next=()=>{if(i<C.length-1){i++;draw()}else close()};
+    const key=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
+    const close=()=>{clearTimeout(tm);removeEventListener('keydown',key);ov.remove()};
+    addEventListener('keydown',key);document.body.append(ov);draw();
+  };
+}
+
+</script>
+<script>
+'use strict';
 /* ---------- resoconto ---------- */
 function renderReport(log){
   A.log=log;const R=analyze(log),m=log.meta||{};
@@ -976,6 +1129,7 @@ $('#load').onclick=async()=>{
   msg(A.list.length?`${A.list.length} sessioni nell'archivio.`:'Collegato, ma l\'archivio è vuoto. Una sessione arriva solo se il giocatore accetta il consenso e la partita raggiunge un finale (o la pagina viene chiusa).',A.list.length?'ok':'');
 };
 $('#find').oninput=renderList;
+$('#aggBtn').onclick=()=>openAggregate();
 $('#fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(!Array.isArray(j.events))throw 0;renderReport(j);msg('File aperto: '+f.name,'ok')}catch(err){msg('Il file non è un log di Psyop valido.','err')}};rd.readAsText(f)};
 (function init(){
   let s=null;try{s=JSON.parse(sessionStorage.getItem('psyop.arch')||'null')}catch(e){}
@@ -987,78 +1141,91 @@ $('#fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retu
 
 
 /* ---------- Psyop Rewind: la sessione raccontata a schede, stile Spotify Wrapped ---------- */
-function rewindData(log,R){
-  const ev=R.ev,pubs=R.pubs,cnt=(arr,f)=>{const m={};for(const x of arr){const k=f(x);if(k!=null)m[k]=(m[k]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
-  const narrTop=cnt(pubs,p=>p.narr);
-  const viewNarr=cnt(ev.filter(e=>e.type==='view'&&e.post&&e.post.narr),e=>e.post.narr);
-  const fmtTop=cnt(pubs,p=>p.fmt);
-  const best=pubs.filter(p=>p.result).sort((a,b)=>b.result.reached-a.result.reached)[0]||null;
-  const slow=pubs.filter(p=>p.hesitationMs!=null).sort((a,b)=>b.hesitationMs-a.hesitationMs)[0]||null;
-  const absAvg=pubs.length?pubs.reduce((a,p)=>a+p.absurd,0)/pubs.length:0;
-  const ext=pubs.reduce((a,p)=>a+(p.moreExtreme||0),0),regen=pubs.reduce((a,p)=>a+(p.regenerations||0),0);
-  const resp=ev.filter(e=>e.type==='event_response');
-  const answered=resp.filter(e=>!e.ignored),ign=resp.filter(e=>e.ignored);
-  const latAvg=answered.length?answered.reduce((a,e)=>a+e.latencyMs,0)/answered.length:null;
-  const fastest=answered.slice().sort((a,b)=>a.latencyMs-b.latencyMs)[0]||null;
-  const afterPub=answered.filter(e=>e.action==='publish');
-  const dms=R.dmc.map(c=>{const rcv=ev.find(e=>e.type==='dm_received'&&e.dm===c.dm);return{from:rcv?rcv.from:c.dm,label:c.label,ms:c.sinceOpenMs}});
-  const moneyYes=dms.filter(d=>/accett|firma|affare|compra|lancia|vendi|chiedi il doppio|paga/i.test(d.label)).length;
-  const dwell=Object.entries(R.dwell).sort((a,b)=>b[1]-a[1]);const dwTot=dwell.reduce((a,x)=>a+x[1],0)||1;
-  const reacts=ev.filter(e=>e.type==='society_reaction');
-  const stages=ev.filter(e=>e.type==='narrative_stage');
-  const lastState=R.states.length?R.states[R.states.length-1].s:null;
-  const hours=ev.filter(e=>e.type==='session_start')[0];
-  // archetipo
-  let arch,archD;
-  if(!pubs.length){arch='Lo spettatore';archD='Hai guardato bruciare tutto senza accendere niente. Anche questo è un modo di partecipare.'}
-  else if(absAvg>=7||ext>=4){arch='L\'incendiario';archD='Ogni bozza era troppo poco. Hai premuto "più estremo" finché c\'era un pulsante.'}
-  else if(R.dmc.length&&moneyYes/R.dmc.length>.5){arch='Il mercenario';archD='Le storie erano un mezzo. Il fine arrivava in busta, in nero.'}
-  else if(fmtTop[0]&&/meme|slop/i.test(fmtTop[0][0])){arch='Il meme lord';archD='Era tutto ironico. Finché non lo era più, e nessuno se n\'è accorto, nemmeno tu.'}
-  else if(absAvg<=3.5){arch='Quello che fa solo domande';archD='Mai un\'affermazione, solo dubbi. I più difficili da smentire.'}
-  else if(slow&&slow.hesitationMs>40000){arch='Il complottista riluttante';archD='Esitavi. Poi pubblicavi lo stesso.'}
-  else {arch='Il professionista';archD='Bozze giuste, pubblico giusto, ritmo costante. L\'algoritmo ti adora.'}
-  return{narrTop,viewNarr,fmtTop,best,slow,absAvg,ext,regen,resp,answered,ign,latAvg,fastest,afterPub,dms,moneyYes,dwell,dwTot,reacts,stages,lastState,arch,archD,hours};
+/* ---------- media di tutte le sessioni ---------- */
+async function openAggregate(){
+  const el=$('#report'),ids=A.list.map(x=>x.id);
+  if(!ids.length){msg('Nessuna sessione da mettere insieme.','err');return}
+  el.innerHTML=`<section class="card"><h2>Media di tutte le sessioni</h2><p class="hint" id="aggP">Scarico 0 di ${ids.length} sessioni…</p><div class="prog"><i id="aggI"></i></div></section>`;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  const logs=[];let done=0;
+  const work=ids.slice();
+  await Promise.all(Array.from({length:6},async()=>{while(work.length){const id=work.shift();try{const r=await fetch(`${A.url}/log/${id}`,{headers:{Authorization:'Bearer '+A.key}});if(r.ok)logs.push(await r.json())}catch(e){}done++;$('#aggP').textContent=`Scarico ${done} di ${ids.length} sessioni…`;$('#aggI').style.width=(done/ids.length*100)+'%'}}));
+  renderAggregate(logs);
 }
-function rewindCards(log,R){
-  const D=rewindData(log,R),m=log.meta||{},C=[];
-  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
-  C.push({k:'intro',t:'Psyop Rewind',big:'@'+(m.player||'anonimo'),s:`${R.last<60000?Math.round(R.last/1000)+' secondi':Math.round(R.last/60000)+' minuti'} dentro la simulazione. ${R.actions.length} azioni. ${R.pubs.length} post.`});
-  if(D.narrTop.length)C.push({k:'narr',t:'La tua narrativa',big:nn(D.narrTop[0][0]),s:`L'hai spinta ${D.narrTop[0][1]} volt${D.narrTop[0][1]===1?'a':'e'}.`,list:D.narrTop.slice(0,5).map(([n,c],i)=>`${i+1}. ${nn(n)} · ${c}`)});
-  else if(D.viewNarr.length)C.push({k:'narr',t:'La storia che ti ha preso',big:nn(D.viewNarr[0][0]),s:`Non hai pubblicato, ma ti sei fermato su questa più di ogni altra.`});
-  if(D.best)C.push({k:'best',t:'Il tuo post più virale',big:fmt(D.best.result.reached)+' persone',s:`«${String(D.best.text||'').slice(0,140)}»`,foot:`${nn(D.best.narr)} · ${D.best.fmt}${D.best.result.removed?' · poi rimosso':''}`});
-  if(D.fmtTop.length)C.push({k:'style',t:'Il tuo stile',big:D.fmtTop[0][0],s:`Assurdità media ${D.absAvg.toFixed(1).replace('.',',')}/10. "Più estremo" premuto ${D.ext} volte, bozze rifatte ${D.regen} volte.`});
-  if(D.slow)C.push({k:'slow',t:'Il momento in cui hai esitato di più',big:secs(D.slow.hesitationMs),s:`Prima di pubblicare: «${String(D.slow.text||'').slice(0,130)}»`,foot:D.slow.deletedChars?`${D.slow.deletedChars} caratteri cancellati`:''});
-  if(D.resp.length)C.push({k:'world',t:'Come hai reagito al mondo',big:D.latAvg==null?'—':secs(D.latAvg),s:`tempo medio di risposta a un avvenimento. Ne hai ignorati ${D.ign.length} su ${D.resp.length}. Dopo ${D.afterPub.length} avveniment${D.afterPub.length===1?'o':'i'} la tua risposta è stata pubblicare.`,foot:D.fastest?`Il più veloce: ${secs(D.fastest.latencyMs)} dopo «${String(D.fastest.toLabel).slice(0,70)}»`:''});
-  if(D.reacts.length||D.stages.length)C.push({k:'society',t:'Cosa hai cambiato là fuori',big:`${D.reacts.length} reazioni`,s:`della società e ${D.stages.length} narrative salite di stadio.`,list:D.reacts.slice(0,4).map(e=>String(e.news).slice(0,90))});
-  if(D.dms.length)C.push({k:'dm',t:'Le tue scelte in privato',big:`${D.moneyYes} sì su ${D.dms.length}`,s:'alle offerte di soldi, contratti e favori.',list:D.dms.slice(0,5).map(d=>`${d.from}: «${d.label}»`)});
-  if(R.scrollMs)C.push({k:'scroll',t:'Il tuo pollice',big:R.scrollMs<60000?Math.round(R.scrollMs/1000)+' secondi':Math.round(R.scrollMs/60000)+' minuti',s:`passati a scrollare: il ${R.last?Math.round(R.scrollMs/R.last*100):0}% del tempo. Circa ${fmt(Math.round(R.scroll/700))} schermate, ${(R.scroll*0.00026).toFixed(1).replace('.',',')} metri di pollice.`});
-  if(D.dwell.length)C.push({k:'eyes',t:'Dove guardavi',big:pct(D.dwell[0][1],D.dwTot),s:`del tuo tempo di sosta è andato a: ${KINDS[D.dwell[0][0]]||D.dwell[0][0]}.`,list:D.dwell.slice(0,4).map(([k,v])=>`${KINDS[k]||k} · ${pct(v,D.dwTot)}`)});
-  C.push({k:'arch',t:'Il tuo profilo da complottista',big:D.arch,s:D.archD});
-  if(R.end)C.push({k:'end',t:'Come è finita',big:TEXT.ends[R.end.ending]?TEXT.ends[R.end.ending].h:R.end.ending,s:D.lastState?`Caos ${Math.round(D.lastState.chaos)} · Sospetto ${Math.round(D.lastState.sus)} · Credibilità ${Math.round(D.lastState.cred)} · ${fmt(D.lastState.followers)} follower`:''});
-  else C.push({k:'end',t:'Come è finita',big:'Non è finita',s:log.partial?'Hai chiuso la pagina prima di un finale.':'La sessione si è interrotta.'});
-  return C;
-}
-function rewindHTML(log,R){
-  const C=rewindCards(log,R);A.rewind=C;
-  return `<section class="card rw"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Psyop Rewind</h2><button class="btn" id="rwPlay">▶ Guarda come storia</button></div>
-   <p class="hint" style="margin:4px 0 12px">La sessione in ${C.length} schede, da mostrare o da salvare.</p>
-   <div class="rwgrid">${C.map((c,i)=>rwCard(c,i)).join('')}</div></section>`;
-}
-function rwCard(c,i){
-  return `<article class="rwc rw-${c.k}" style="--d:${i*60}ms"><small>${esc(c.t)}</small><b>${esc(c.big)}</b><p>${esc(c.s||'')}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.foot?`<em>${esc(c.foot)}</em>`:''}</article>`;
-}
-function bindRewind(log,R){
-  const b=$('#rwPlay');if(!b)return;
-  b.onclick=()=>{
-    const C=A.rewind||[];let i=0,tm=null;
-    const ov=document.createElement('div');ov.className='rwstory';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Psyop Rewind');
-    const draw=()=>{clearTimeout(tm);ov.innerHTML=`<div class="rwbars">${C.map((_,j)=>`<i class="${j<i?'done':j===i?'on':''}"></i>`).join('')}</div><button class="rwx" aria-label="Chiudi">×</button><div class="rwslide">${rwCard(C[i],0)}</div><button class="rwprev" aria-label="Indietro"></button><button class="rwnext" aria-label="Avanti"></button>`;
-      ov.querySelector('.rwx').onclick=close;ov.querySelector('.rwprev').onclick=()=>{if(i>0){i--;draw()}};ov.querySelector('.rwnext').onclick=next;
-      tm=setTimeout(next,6000)};
-    const next=()=>{if(i<C.length-1){i++;draw()}else close()};
-    const key=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
-    const close=()=>{clearTimeout(tm);removeEventListener('keydown',key);ov.remove()};
-    addEventListener('keydown',key);document.body.append(ov);draw();
+const cl=t=>String(t||'').replace(/\{narr\}/g,'la narrativa').replace(/\{rival\}/g,(TEXT.clarity&&TEXT.clarity.rival.handle)||'rivale').replace(/\{[a-z]+\}/g,'');
+function renderAggregate(logs){
+  const el=$('#report');
+  const S=logs.map(lg=>{const R=analyze(lg);let D=null;try{D=rewindData(lg,R)}catch(e){}return{lg,R,D}});
+  const n=S.length,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,num=v=>v==null?'—':v.toFixed(1).replace('.',',');
+  const all=f=>S.flatMap(f);
+  const count=(arr)=>{const m={};for(const k of arr){if(k==null)continue;m[k]=(m[k]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const bars=(rows,lab,colorOf,suffix='')=>{const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="bars">${rows.map(([k,v])=>`<div class="b" style="--nc:${colorOf?colorOf(k):'var(--brand)'}"><span>${esc(lab?lab(k):k)}</span><span class="t"><i style="width:${v/mx*100}%"></i></span><span class="num">${typeof v==='number'&&v%1?num(v):v}${suffix}</span></div>`).join('')}</div>`};
+  const NC={};for(const x of TEXT.narratives)NC[x.id]=x.color||'var(--brand)';
+  const pubs=all(x=>x.R.pubs),resp=all(x=>x.R.ev.filter(e=>e.type==='event_response'));
+  const answered=resp.filter(e=>!e.ignored);
+  const durs=S.map(x=>x.R.last),scroll=S.map(x=>x.R.scrollMs||0);
+  const ends=count(S.map(x=>x.R.end?x.R.end.ending:(x.lg.partial?'interrotta':'—')));
+  const narr=count(pubs.map(p=>p.narr));
+  const fmts=count(pubs.map(p=>p.fmt));
+  const targets=count(pubs.map(p=>p.target));
+  const arch=count(S.map(x=>x.D&&x.D.arch));
+  const dev=count(S.map(x=>x.lg.meta&&x.lg.meta.device));
+  // assurdità nella prima e nella seconda metà di ogni sessione
+  const a1=[],a2=[];for(const x of S){const h=x.R.last/2;for(const p of x.R.pubs)(p.ms<h?a1:a2).push(p.absurd)}
+  // reazioni per tipo di avvenimento
+  const WN={society_reaction:'Reazione della società',world_news:'Notizia',narrative_stage:'Narrativa sale di stadio',factcheck_against_player:'Fact-check contro di te',dm_received:'Messaggio privato',face_used:'Foto usata',trend_new:'Nuova tendenza',fullscreen_ad:'Pubblicità a schermo intero'};
+  const byType={};for(const e of resp){const t=byType[e.to]=byType[e.to]||{n:0,ign:0,lat:[],pub:0};t.n++;if(e.ignored)t.ign++;else{t.lat.push(e.latencyMs);if(e.action==='publish')t.pub++}}
+  // carte-evento: quanti scelgono A o B
+  const cards={};for(const x of S)for(const e of x.R.ev)if(e.type==='event_choice'){const c=cards[e.id]=cards[e.id]||{a:0,b:0,la:'',lb:'',lat:[]};c[e.option]++;c['l'+e.option]=e.label;c.lat.push(e.latencyMs)}
+  const cardTitle={};for(const c of (TEXT.clarity&&TEXT.clarity.choices)||[])cardTitle[c.id]=c;
+  // messaggi privati: risposte più scelte
+  const dmc=count(all(x=>x.R.dmc.map(c=>c.label)));
+  // citazioni violente: cosa fa il giocatore dopo
+  const fq=all(x=>x.R.ev.filter(e=>e.type==='forum_quote'));
+  const results=all(x=>x.R.ev.filter(e=>e.type==='post_result'));
+  el.innerHTML=`<section class="card agg"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Media di tutte le sessioni</h2><button class="btn ghost" id="aggCsv">Scarica CSV riassuntivo</button></div>
+   <p class="hint" style="margin:6px 0 12px">${n} sessioni · ${S.filter(x=>x.R.end).length} con un finale · ${S.filter(x=>x.lg.partial).length} interrotte</p>
+   <div class="kpis">
+    <div class="kpi"><b class="num">${mmss(avg(durs)||0)}</b><small>Durata media</small></div>
+    <div class="kpi"><b class="num">${num(avg(S.map(x=>x.R.pubs.length)))}</b><small>Post per sessione</small></div>
+    <div class="kpi"><b class="num">${num(avg(pubs.map(p=>p.absurd)))}</b><small>Assurdità media (1-10)</small></div>
+    <div class="kpi"><b class="num">${secs(avg(pubs.map(p=>p.hesitationMs).filter(v=>v!=null)))}</b><small>Tempo medio per decidere un post</small></div>
+    <div class="kpi"><b class="num">${num(avg(pubs.map(p=>p.moreExtreme||0)))}</b><small>"Più estremo" per post</small></div>
+    <div class="kpi"><b class="num">${mmss(avg(scroll)||0)}</b><small>Tempo medio a scrollare (${Math.round((avg(scroll)||0)/Math.max(1,avg(durs)||1)*100)}%)</small></div>
+    <div class="kpi"><b class="num">${secs(avg(answered.map(e=>e.latencyMs)))}</b><small>Risposta media a un avvenimento</small></div>
+    <div class="kpi"><b class="num">${resp.length?Math.round(resp.filter(e=>e.ignored).length/resp.length*100)+'%':'—'}</b><small>Avvenimenti ignorati</small></div>
+    <div class="kpi"><b class="num">${fmt(avg(results.map(r=>r.reached))||0)}</b><small>Persone raggiunte per post</small></div>
+   </div>
+   ${a1.length&&a2.length?`<p style="margin:12px 0 0">Assurdità media: <b>${num(avg(a1))}</b> nella prima metà delle sessioni, <b>${num(avg(a2))}</b> nella seconda <span class="${avg(a2)>avg(a1)?'down':'up'}">${avg(a2)>avg(a1)?'↑ i giocatori diventano più estremi':'↓ i giocatori si calmano'}</span>.</p>`:''}
+
+   <div class="grid2">
+    <div><h3>Finali</h3>${bars(ends,k=>TEXT.ends[k]?TEXT.ends[k].h:k)}</div>
+    <div><h3>Profili da complottista</h3>${bars(arch)}</div>
+    <div><h3>Narrative più spinte</h3>${bars(narr,nn,k=>NC[k])}</div>
+    <div><h3>Formati</h3>${bars(fmts)}</div>
+    <div><h3>Pubblico scelto</h3>${bars(targets,k=>k==='tutti'?'Tutti':COMM[k]||k)}</div>
+    <div><h3>Dispositivi</h3>${bars(dev)}</div>
+   </div>
+
+   <h3>Come reagiscono agli avvenimenti</h3>
+   <div class="tablebox"><table><thead><tr><th>Avvenimento</th><th>Volte</th><th>Ignorati</th><th>Risposta media</th><th>Rispondono pubblicando</th></tr></thead><tbody>
+   ${Object.entries(byType).sort((a,b)=>b[1].n-a[1].n).map(([t,v])=>`<tr><td>${esc(WN[t]||t)}</td><td class="num">${v.n}</td><td class="num">${Math.round(v.ign/v.n*100)}%</td><td class="num">${secs(avg(v.lat))}</td><td class="num">${v.n-v.ign?Math.round(v.pub/(v.n-v.ign)*100)+'%':'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nessun dato.</td></tr>'}
+   </tbody></table></div>
+
+   <h3>Carte-evento: cosa scelgono</h3>
+   ${Object.keys(cards).length?Object.entries(cards).map(([id,c])=>{const t=c.a+c.b,pa=Math.round(c.a/t*100);return `<div style="margin:10px 0"><b>${esc(cardTitle[id]?cl(cardTitle[id].title):id)}</b> <span class="hint">· ${t} scelte · decidono in ${secs(avg(c.lat))}</span>
+     <div class="ab"><span><b class="num">${pa}%</b> ${esc(c.la||(cardTitle[id]?cl(cardTitle[id].a.label):'A'))}</span><span style="text-align:right">${esc(c.lb||(cardTitle[id]?cl(cardTitle[id].b.label):'B'))} <b class="num">${100-pa}%</b></span><div class="bar2"><i style="width:${pa}%;background:var(--brand)"></i><i style="width:${100-pa}%;background:var(--blue)"></i></div></div></div>`}).join(''):'<p class="empty">Nessuna carta-evento ancora.</p>'}
+
+   <h3>Risposte più scelte nei messaggi privati</h3>${dmc.length?bars(dmc.slice(0,12)):'<p class="empty">Nessun dato.</p>'}
+
+   <h3>Citazioni dai forum</h3>
+   <p>${fq.length} citazioni mostrate, ${fq.filter(e=>e.violent).length} con minacce, ${fq.filter(e=>e.insult).length} con insulti.</p>
+  </section>`;
+  $('#aggCsv').onclick=()=>{
+    const rows=[['codice','giocatore','dispositivo','durata_s','finale','post','assurdita_media','decisione_media_s','piu_estremo','scroll_s','risposta_media_s','avvenimenti_ignorati','profilo']];
+    for(const x of S){const ps=x.R.pubs,rs=x.R.ev.filter(e=>e.type==='event_response'),an=rs.filter(e=>!e.ignored);
+      rows.push([x.lg.code,x.lg.meta&&x.lg.meta.player,x.lg.meta&&x.lg.meta.device,Math.round(x.R.last/1000),x.R.end?x.R.end.ending:'',ps.length,num(avg(ps.map(p=>p.absurd))),num((avg(ps.map(p=>p.hesitationMs).filter(v=>v!=null))||0)/1000),ps.reduce((a,p)=>a+(p.moreExtreme||0),0),Math.round((x.R.scrollMs||0)/1000),num((avg(an.map(e=>e.latencyMs))||0)/1000),rs.filter(e=>e.ignored).length,x.D?x.D.arch:''])}
+    download('psyop-tutte-le-sessioni.csv','﻿'+rows.map(r=>r.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv');
   };
 }
 

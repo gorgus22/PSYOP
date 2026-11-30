@@ -524,6 +524,87 @@ canvas.spark{width:100%;height:80px;display:block;margin:8px 0}
   .targets button small.dsk-only{display:block!important;font-size:11px;line-height:1.3;margin-top:2px;font-weight:400}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Psyop Rewind */
+.rwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rwc{position:relative;border-radius:18px;padding:18px 18px 20px;min-height:220px;color:#fff;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:#1C1824;animation:rwin .5s both;animation-delay:var(--d)}
+.rwc small{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;opacity:.85}
+.rwc b{font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1.02;letter-spacing:-.02em;overflow-wrap:anywhere}
+.rwc p{margin:0;font-size:14px;line-height:1.4;opacity:.95}
+.rwc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:3px;font-size:13px;opacity:.92}
+.rwc em{margin-top:auto;font-size:12px;opacity:.8;font-style:normal}
+.rwc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
+.rw-intro{background:linear-gradient(140deg,#E0218A,#7A3FE0)}
+.rw-narr{background:linear-gradient(140deg,#D7263D,#E0218A)}
+.rw-best{background:linear-gradient(140deg,#14936A,#0E5E7A)}
+.rw-style{background:linear-gradient(140deg,#7A3FE0,#3D6FE0)}
+.rw-slow{background:linear-gradient(140deg,#C98A00,#D7263D)}
+.rw-world{background:linear-gradient(140deg,#3D6FE0,#14936A)}
+.rw-society{background:linear-gradient(140deg,#1C1824,#D7263D)}
+.rw-dm{background:linear-gradient(140deg,#0E5E7A,#7A3FE0)}
+.rw-scroll{background:linear-gradient(140deg,#0E5E7A,#E0218A)}
+.rw-eyes{background:linear-gradient(140deg,#E0218A,#C98A00)}
+.rw-arch{background:linear-gradient(140deg,#1C1824,#7A3FE0)}
+.rw-end{background:linear-gradient(140deg,#1C1824,#3A3346)}
+@keyframes rwin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.rwstory{position:fixed;inset:0;z-index:200;background:#0d0b12;display:grid;place-items:center;padding:20px}
+.rwstory .rwslide{width:min(420px,92vw)}
+.rwstory .rwc{min-height:min(640px,78vh);padding:28px 26px;justify-content:center;gap:14px}
+.rwstory .rwc b{font-size:clamp(34px,8vw,52px)}
+.rwstory .rwc p{font-size:17px}
+.rwstory .rwc ul{font-size:15px}
+.rwbars{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(420px,92vw);display:flex;gap:4px;z-index:2}
+.rwbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+.rwbars i.done{background:#fff}
+.rwbars i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:rwbar 6s linear forwards}
+@keyframes rwbar{from{transform:scaleX(0)}}
+.rwx{position:fixed;top:26px;right:18px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px}
+.rwprev,.rwnext{position:fixed;top:0;bottom:0;width:35%;border:0;background:transparent;z-index:1}
+.rwprev{left:0}.rwnext{right:0}
+@media (prefers-reduced-motion:reduce){.rwc{animation:none}.rwbars i.on::after{animation:none;transform:none}}
+
+/* ---------- leggibilità: previsione, pubblico, esito, carte, suggerimenti ---------- */
+.pred{display:grid;gap:4px;margin:8px 0 2px}
+.pr{display:grid;grid-template-columns:118px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:11.5px;color:var(--muted)}
+.pr i{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.pr i b{display:block;height:100%;border-radius:4px;background:var(--blue,#3D6FE0)}
+.pr.p-risk i b{background:#C98A00}.pr.p-risk.hi i b{background:var(--bad)}
+.pr.p-cost i b{background:var(--bad)}.pr.p-gain i b{background:var(--good)}
+.pr em{font-style:normal;font-weight:700;color:var(--ink);text-align:right}
+.targets button .tf{font-size:18px;line-height:1}
+.targets button .tn{font-weight:700}
+.targets button .tc{font-size:10.5px;color:var(--brand);font-weight:700}
+.targets button.on .tc{color:inherit}
+.rescard{position:absolute;left:12px;right:12px;bottom:84px;z-index:35;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--nc);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);animation:pop .3s}
+.rescard .rh{display:flex;justify-content:space-between;align-items:center}
+.rescard .rh b{font-family:var(--f-display);font-size:15px}
+.rescard .rx{border:0;background:none;font-size:22px;line-height:1;color:var(--muted)}
+.rescard .rt{margin:4px 0 8px;font-size:12.5px;color:var(--muted)}
+.rescard .rrm{background:#FDE2E5;color:var(--bad);font-weight:700;font-size:12.5px;border-radius:8px;padding:4px 8px;margin-bottom:8px}
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rg div{background:var(--bg);border-radius:10px;padding:6px 8px}
+.rg b{display:block;font-family:var(--f-display);font-size:18px}
+.rg small{font-size:11px;color:var(--muted)}
+.rd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rd span{font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px}
+.rd .bad{background:#FDE2E5;color:var(--bad)}.rd .ok{background:#DDF4EB;color:var(--good)}
+.rescard .ro{width:100%;padding:8px}
+.ccard-wrap{align-items:center;justify-content:center;padding:16px}
+.ccard{background:var(--surface);border-radius:20px;border-top:6px solid var(--nc,var(--brand));padding:18px 18px 16px;width:100%;max-width:440px;max-height:88%;overflow-y:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);animation:pop .3s}
+.ccard small{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.ccard h3{margin:4px 0 8px;font-family:var(--f-display);font-size:22px;line-height:1.1}
+.ccard p{margin:0 0 14px;font-size:15px;line-height:1.45}
+.ccard .copts{display:grid;gap:8px}
+.ccard .copts .btn{width:100%;padding:12px;white-space:normal}
+.ccard .cout{font-size:16px;margin-top:8px}
+.ccard #cok,.ccard #rcOk{width:100%;padding:12px;margin-top:6px}
+.ccard.recap h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ccard.recap ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.ccard .rg small{text-transform:none;letter-spacing:0;font-weight:400}
+.ccard .muted{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.firsttip{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;z-index:36;width:min(420px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.35;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);animation:pop .25s}
+.firsttip span{flex:1}
+.firsttip button{border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;padding:6px 12px}
+@media (min-width:1024px){.rescard{left:auto;right:24px;bottom:24px;width:360px}.firsttip{bottom:24px}}
 </style>
 
 </head>
@@ -1052,7 +1133,7 @@ const TEXT_DEFAULT={
   inutile:["non voto da tre anni e la mia vita è uguale. quindi?","Mi hanno chiesto se vado a votare. Ho risposto 'a che serve'. Non ho saputo dire a chi l'ho sentito dire per primo.","Ormai è tutto deciso, si vede da come ne parlano.","Ho smesso di leggere le notizie. Sto meglio. Credo."]
  },
   forum:{
-   _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale, con la fonte. Insulti mascherati con asterischi, minacce esplicite e dati personali scartati."],
+   _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale e così come sono, insulti e minacce compresi (nel log sono segnalati). Vengono scartati solo i post con dati personali."],
    boards:["pol","x","news","sci","ck","tv"],
    keywords:{
     cantina:["pizzagate","pizza basement","comet ping pong","cheese pizza"],
@@ -1071,6 +1152,57 @@ const TEXT_DEFAULT={
    author:"Anonymous",
    label:"citato da"
   },
+ clarity:{
+  _note:["Testi delle meccaniche che rendono il gioco leggibile: esito dei post, previsione sulle bozze, volti delle comunità, carte-evento con scelta, rivale e alleato, riepilogo dei giorni, spiegazioni al primo incontro. {narr} = narrativa, {handle} = il giocatore."],
+  faces:{
+   prov:{face:"👵",motto:"«Me l'ha girato mio cugino, è vero.»",hates:"odiano: i giornalisti"},
+   genitori:{face:"👪",motto:"«Se riguarda i bambini, condivido subito.»",hates:"odiano: chi minimizza"},
+   precari:{face:"🧑‍🔧",motto:"«Tanto ci fregano comunque.»",hates:"odiano: i privilegiati"},
+   urbani:{face:"🧑‍💼",motto:"«Fonte?»",hates:"odiano: le bufale, segnalano"},
+   bar:{face:"🍺",motto:"«Lo dicevo io, al bar.»",hates:"odiano: i professoroni"},
+   benessere:{face:"🧘",motto:"«Il corpo sa. La chimica no.»",hates:"odiano: Big Pharma"},
+   giovani:{face:"🤳",motto:"«lol. aspetta, è vero?»",hates:"odiano: chi si prende sul serio"},
+   militanti:{face:"📣",motto:"«Ogni arma è buona.»",hates:"odiano: l'altra parte"}
+  },
+  convinced:"convinti",
+  pred:{reach:"Portata",risk:"Rischio moderazione",cred:"Credibilità",low:"bassa",mid:"media",high:"alta",gain:"la recuperi",cost:"la consumi"},
+  result:{title:"Com'è andato il tuo post",reached:"persone raggiunte",believers:"nuovi credenti",followers:"follower",sus:"Sospetto",cred:"Credibilità",removed:"Rimosso dalla Moderazione",open:"Vedi il post",ally:"ripubblicato da @{ally}",rival:"in gara con @{rival}"},
+  choices:[
+   {id:"fc_rilancia",on:"factcheck",title:"Ti hanno smontato",text:"Un fact-checker ha smontato il tuo post su «{narr}». Nei commenti ti chiedono di rispondere.",a:{label:"Rilancia con un 'documento' nuovo",fx:{cred:-4,sus:6,boost:.3,momentum:6},out:"Il 'documento' gira più della smentita. La Moderazione prende nota."},b:{label:"Cambia argomento",fx:{cred:3,boost:-.15},out:"Silenzio su «{narr}». La gente dimentica in fretta, la tua credibilità respira."}},
+   {id:"intervista",on:"stage3",title:"Ti cercano i giornali",text:"«{narr}» è arrivata in tv. Un giornalista ti chiede un'intervista.",a:{label:"Accetta: è visibilità",fx:{momentum:12,sus:8,cred:-2},out:"L'intervista ti fa a pezzi, ma ti guardano due milioni di persone."},b:{label:"Rifiuta: «i media mentono»",fx:{cred:5,boost:.2},out:"I tuoi follower adorano il rifiuto. Il giornalista scrive di te comunque."}},
+   {id:"ferito",on:"stage4",title:"Qualcuno si è fatto male",text:"Un'aggressione legata a «{narr}». Ti stanno taggando in centinaia: «sei stato tu a dirlo».",a:{label:"Cancella i post e taci",fx:{sus:-15,cred:-6,boost:-.4,momentum:-10},out:"Cancellati. Ma gli screenshot restano, e la narrativa va avanti senza di te."},b:{label:"Di' che è una montatura",fx:{boost:.35,cred:3,bonus:1.5,sus:10},out:"«False flag». I tuoi lo ripetono, e la piazza si scalda ancora."}},
+   {id:"colpa",on:"reaction",title:"Un follower ti scrive",text:"«Ho visto cosa sta succedendo per «{narr}». È colpa nostra?»",a:{label:"«Ci stanno solo aprendo gli occhi»",fx:{boost:.2,bonus:.8},out:"Ti ringrazia. Condivide il tuo ultimo post nel gruppo di famiglia."},b:{label:"Rallenta per un po'",fx:{sus:-8,momentum:-8,bonus:-.5},out:"Rallenti. Il feed si accorge subito che sei meno interessante."}},
+   {id:"sponsor",on:"random",title:"Proposta commerciale",text:"Un'agenzia ti offre 60 € per infilare un integratore 'naturale' nel tuo prossimo post.",a:{label:"Accetta",fx:{eur:60,cred:-3},out:"60 € sul conto. Tre follower ti chiedono se l'integratore cura anche l'ansia."},b:{label:"Rifiuta",fx:{cred:1},out:"Rifiutato. L'agenzia scrive a un altro account in 4 minuti."}},
+   {id:"botfarm",on:"random",need:{eur:40},title:"Follower in offerta",text:"Un tizio su Telegram vende 10.000 follower per 40 €. «Nessuno se ne accorge.»",a:{label:"Compra",fx:{eur:-40,fake:10000,sus:10},out:"Diecimila follower in un'ora. Tutti con la stessa foto profilo."},b:{label:"Lascia perdere",fx:{},out:"Lasci perdere. Il tizio ti manda un vocale di insulti."}},
+   {id:"sorella",on:"random",title:"Tua sorella",text:"Tua sorella ha visto i tuoi post. «Ma ci credi davvero?»",a:{label:"«Sì.»",fx:{cred:2},out:"Non risponde più. Ti mette un like, dopo due giorni."},b:{label:"«È solo un lavoro.»",fx:{},out:"«Ah. E quanto paga?»"}},
+   {id:"leak",on:"random",title:"Ti arriva un 'leak'",text:"Un account anonimo ti manda un PDF 'riservato' su «{narr}». Non c'è modo di verificarlo.",a:{label:"Pubblicalo subito",fx:{boost:.35,momentum:8,cred:-5,sus:5},out:"Esplode. Poi qualcuno nota che il PDF è stato creato ieri sera."},b:{label:"Tienilo per te",fx:{cred:2},out:"Due ore dopo lo pubblica un altro account. 300.000 condivisioni."}},
+   {id:"diretta",on:"random",title:"Invito in diretta",text:"@{rival} ti invita in una diretta per «discutere» di «{narr}».",a:{label:"Vai e attaccalo",fx:{momentum:9,sus:4},out:"La diretta degenera in tre minuti. Clip ovunque. Vince chi urla di più: tu."},b:{label:"Ignoralo",fx:{momentum:-3},out:"@{rival} dice che sei scappato. 40.000 like."}}
+  ],
+  rival:{name:"Verità Nuda",handle:"verita_nuda",bio:"Lo dico da anni. Nessuno mi paga (ancora). Iscrivetevi al canale.",
+   steal:["l'ho detto IO per primo: {narr}. tutti gli altri copiano 🙄 seguite l'originale","nuovo video: tutto quello che NON vi dicono su «{narr}» 🎥 (gli altri account sono dilettanti)","chi parla di «{narr}» adesso è arrivato tardi. io ci sono dal primo giorno 👁️"],
+   mock:["lol @{handle} si è fatto rimuovere il post. dilettanti 🤡","@{handle} parla di cose che non capisce. lasciate fare a chi studia"],
+   intro:"@{rival} sta spingendo «{narr}» come se fosse sua e si prende il tuo pubblico. Pubblica su «{narr}» entro un minuto per riprendertelo.",
+   win:"Ti sei ripreso «{narr}»: il pubblico di @{rival} ora segue te.",lose:"@{rival} si è preso «{narr}». Il suo pubblico non è più tuo."},
+  ally:{name:"Occhi Aperti",handle:"occhiaperti_84",bio:"Non sono complottista, faccio domande. Ripubblico chi ha coraggio.",
+   posts:["finalmente qualcuno che ha il coraggio di parlare di «{narr}» 🙏 seguite @{handle}","ragazzi «{narr}» è la cosa più importante di cui si parla oggi. condividete tutto","io e @{handle} ve lo diciamo da settimane: {narr}. svegliatevi"],
+   intro:"@{ally} spinge le tue stesse storie. Metti like o ripubblica i suoi post e lui ripubblicherà i tuoi.",
+   thanks:"@{ally} se ne ricorderà.",repost:"@{ally} ha ripubblicato il tuo post: +25% di portata.",leave:"@{ally}: «io ti ripubblico sempre, tu mai. ognuno per sé allora.»"},
+  recap:{title:"Intanto, in questi giorni",world:"Nel mondo",you:"Cosa hai causato tu",next:"Cosa succede adesso",posts:"post pubblicati",reached:"persone raggiunte",followers:"follower",stages:"narrative salite di stadio",none:"Niente di nuovo: il feed ha continuato senza di te.",closest:"«{narr}» è vicina allo stadio {stage}.",elections:"Mancano {n} giorni alle elezioni.",btn:"Continua"},
+  firsts:{
+   publish:"Il post si diffonde un po' alla volta: tra qualche secondo vedi quante persone ha convinto.",
+   removed:"Rimosso: il Sospetto è salito molto. Con il Sospetto alto i tuoi post arrivano a meno persone.",
+   stage:"Una narrativa è salita di stadio: Seme → Credenti → Influencer → Mainstream → Strada. Ogni stadio sblocca bozze più esplicite.",
+   factcheck:"Un fact-check ti costa Credibilità e rallenta la narrativa. Le bozze più caute la fanno risalire.",
+   reaction:"Questa notizia racconta cosa fa la gente che ci crede. Più credenti, più conseguenze nella vita reale.",
+   dm:"Nei messaggi arrivano offerte: ogni risposta cambia soldi, rischi e alleati.",
+   ad:"Le pubblicità aumentano quando la gente ha paura: la paura che spargi è il loro guadagno.",
+   sus:"Sospetto oltre metà: la Moderazione guarda ogni tuo post.",
+   cred:"Credibilità bassa: se arriva a zero vieni smascherato. Prova con qualcosa di più cauto.",
+   viral:"Sei virale: il tempo intorno a te scorre più veloce.",
+   forum:"Questi post vengono da forum veri. Le parole sono loro.",
+   choice:"Le tue scelte qui cambiano i parametri subito: guarda gli indicatori in alto."
+  }
+ },
  tutorial:[
   {sel:"#feed",title:"Il tuo feed",text:"Qui scorrono i post. L'algoritmo guarda dove ti fermi e ti mostra di più di quello che ti trattiene. Adesso proviamo a pubblicare qualcosa."},
   {sel:"#plus",title:"Il tuo primo post",text:"Tocca il pulsante + per scrivere.",wait:"compose"},
@@ -1642,11 +1774,11 @@ function forumPost(){
   const w=ids.map(id=>{const k=NARR().findIndex(n=>n.id===id);return[id,k>=0?.2+S.adopt[k]*10+S.stage[k]:0.1]});
   const id=wpick(w),arr=FORUM.q[id],it=arr.splice(Math.floor(Math.random()*arr.length),1)[0];arr.push(it);// in fondo, così ruota
   const k=NARR().findIndex(n=>n.id===id);
-  const a=reg({name:it.name||TEXT.forum.author||'Anonymous',handle:(it.handle||'anon'+String(it.no||ri(1e5,9e5)).slice(-6)),type:'edge',bio:`Post citato da ${it.where}.`,followers:0,following:0,verified:false,seed:ri(1,1e9)});
+  const a=reg({name:it.name||TEXT.forum.author||'Anonymous',handle:(it.handle||'anon'+String(it.no||ri(1e5,9e5)).slice(-6)),type:'edge',bio:pick(['lurker','anon','non sono un bot','notice things','it\'s over','wake up']),followers:0,following:0,verified:false,seed:ri(1,1e9)});
   const p=newPost({author:a,kind:'narr',narrIdx:k>=0?k:null,stage:k>=0?S.stage[k]:0,a:6,text:it.text,time:it.time||pick(['1 h','5 h','ieri','2 g'])});
   p.forum={where:it.where,page:it.page};
-  if(it.img)p.media={kind:'real',type:'image',url:it.img,credit:it.where,page:it.page};
-  L('forum_quote',{narr:id,where:it.where});
+  if(it.img)p.media={kind:'real',type:'image',url:it.img};
+  L('forum_quote',{narr:id,where:it.where,violent:!!it.violent,insult:!!it.insult,text:String(it.text).slice(0,200)});
   return counts(p,ri(200,6000)*(1+(k>=0?S.adopt[k]*8:0)));
 }
 function factPost(k){
@@ -1717,7 +1849,7 @@ function cardEl(p,fresh){
   const q=p.quote&&POSTS[p.quote];
   el.innerHTML=`${avHTML(p.author)}<div style="min-width:0">
    <div class="ph"><button class="nm" data-prof="${esc(p.author.handle)}">${esc(p.author.name)}</button>${p.author.verified||(mine&&S.badge)?IC.vf:''}<span class="h">@${esc(p.author.handle)} · ${p.time}</span></div>
-   ${nn?`<button class="nlab" data-tag="${esc(nn.tags[0])}"><i></i>${esc(nn.name)}</button>`:''}${p.forum?`<a class="flab" href="${esc(p.forum.page)}" target="_blank" rel="noopener noreferrer">${esc(TEXT.forum.label||'citato da')} ${esc(p.forum.where)}</a>`:''}
+   ${nn?`<button class="nlab" data-tag="${esc(nn.tags[0])}"><i></i>${esc(nn.name)}</button>`:''}
    ${p.kind==='news'?'<div class="kick">Ultim\'ora</div>':''}${p.label?chip(p.label[0],p.label[1]):''}
    <p class="pt" data-open="${p.id}">${p.forum?linkTags(text).replace(/(^|\n)(&gt;[^\n]*)/g,'$1<span class="gt">$2</span>'):linkTags(text)}${p.tag&&!p.removed?` <button class="tag" data-tag="${p.tag}">${p.tag}</button>`:''}</p>
    ${q?`<div class="quote" data-open="${q.id}"><b>${esc(q.author.name)}</b> @${esc(q.author.handle)}<br>${esc(q.removed?'Contenuto rimosso.':q.text.slice(0,180))}</div>`:''}
@@ -2451,8 +2583,11 @@ function end(type){
   ${choices}<div class="lesson"><p>${esc(e.l)}</p></div>
   <p style="font-size:13px">${esc(TEXT.app.disclaimer)}</p>
   <p class="sessioncode">${esc(LOG.consent?TEXT.consent.endCode.replace('{code}',LOG.code):TEXT.consent.endNoConsent)}</p>
-  <button class="btn" id="again">Gioca di nuovo</button>`;
+  <button class="btn" id="rwPlay">▶ Il tuo Psyop Rewind</button>
+  <button class="btn ghost" id="again">Gioca di nuovo</button>`;
   $('#screen').append(el);$('#again').onclick=()=>{el.remove();start(S.name,S.photo)};
+  // Rewind anche per il giocatore, costruito dal suo log
+  try{const lg=logPayload(false),R=analyze(lg);A.rewind=rewindCards(lg,R);bindRewind(lg,R);$('#rwPlay').addEventListener('click',()=>L('rewind_open'));setTimeout(()=>{if(el.isConnected&&!document.querySelector('.rwstory'))$('#rwPlay').click()},1500)}catch(err){console.warn(err);$('#rwPlay').remove()}
 }
 async function start(name,photo,consent){
   if(consent===undefined)consent=LOG.consent;logOpen(consent);
@@ -3227,6 +3362,509 @@ function openTextEditor(){
     io.querySelector('#ioClose').onclick=()=>io.remove();
     io.querySelector('#ioCopy').onclick=()=>{const ta=io.querySelector('#ioOut');const done=()=>toast('JSON copiato.','good');try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();toast('Seleziona e copia il testo a mano.')})}catch(e){ta.select();toast('Seleziona e copia il testo a mano.')}};
     io.querySelector('#ioLoad').onclick=()=>{const msg=io.querySelector('#ioMsg');try{const obj=JSON.parse(io.querySelector('#ioIn').value);TEXT=mergeText(deepClone(TEXT_DEFAULT),obj);store.set('psyop.text.v3',TEXT);edRender(pg);msg.textContent='Importato. Le modifiche sono attive.';msg.style.color='var(--good)'}catch(e){msg.textContent='Il testo incollato non è un JSON valido: '+e.message;msg.style.color='var(--bad)'}};
+  };
+}
+
+</script>
+<script>
+'use strict';
+/* Psyop · meccaniche di leggibilità
+   2 · esito di ogni post qualche secondo dopo la pubblicazione
+   3 · previsione su ogni bozza (portata, rischio moderazione, credibilità)
+   5 · le comunità come persone (volto, frase, quanti sono convinti)
+   6 · carte-evento con due scelte
+   7 · un rivale e un alleato
+   8 · riepilogo periodico dei giorni passati
+   9 · spiegazioni di una riga la prima volta che succede qualcosa
+   I tempi di queste meccaniche sono in secondi reali (le ore di gioco scorrono a velocità variabile). */
+
+const CL={on:false};
+const CT=()=>TEXT.clarity||{};
+const tpl=(s,o={})=>fill(String(s||'')).replace(/\{narr\}/g,o.narr||'').replace(/\{handle\}/g,S?S.handle:'').replace(/\{rival\}/g,CT().rival?CT().rival.handle:'').replace(/\{ally\}/g,CT().ally?CT().ally.handle:'').replace(/\{stage\}/g,o.stage||'').replace(/\{n\}/g,o.n!=null?o.n:'');
+const nowR=()=>Date.now();
+LOG_ACT.add('event_choice');LOG_ACT.add('day_recap_close');
+
+function clInit(){
+  const T=CT();
+  CL.on=true;CL.firsts=new Set();CL.tipQ=[];CL.tipEl=null;CL.cardQ=[];CL.cardOpen=false;
+  CL.lastCard=nowR();CL.nextRandom=nowR()+ri(110,160)*1000;CL.usedChoices=new Set();
+  CL.recapAt=nowR()+240000;CL.recapFrom={t:S.t,fol:followers(),posts:0,reached:0,stages:[],reactions:[],news:[]};
+  CL.rival=reg({name:T.rival.name,handle:T.rival.handle,type:'infl',bio:T.rival.bio,followers:380000,following:120,verified:false,seed:ri(1,1e9)});
+  CL.ally=reg({name:T.ally.name,handle:T.ally.handle,type:'edge',bio:T.ally.bio,followers:12400,following:900,verified:false,seed:ri(1,1e9)});
+  CL.rivalAt=0;CL.challenge=null;CL.allyAt=0;CL.allyTrust=0;CL.allyPosts=new Set();CL.allyIgnored=0;CL.allyLeft=false;CL.allyIntro=false;
+}
+setInterval(()=>{
+  if(!S||S.ended){CL.on=false;return}
+  if(!CL.on||CL.s!==S){CL.s=S;clInit()}
+  clTick();
+},1000);
+
+/* ---------- 9 · prima volta ---------- */
+function first(key){
+  if(!CL.on||CL.firsts.has(key))return;const txt=(CT().firsts||{})[key];if(!txt)return;
+  CL.firsts.add(key);CL.tipQ.push({key,txt});showTip();
+}
+function showTip(){
+  if(CL.tipEl||!CL.tipQ.length||document.querySelector('.tut')||busy())return;
+  const it=CL.tipQ.shift(),el=document.createElement('div');el.className='firsttip';el.setAttribute('role','status');
+  el.innerHTML=`<span>${esc(it.txt)}</span><button aria-label="Chiudi">Ok</button>`;
+  $('#screen').append(el);CL.tipEl=el;L('first_tip',{key:it.key});
+  const close=()=>{if(!el.isConnected)return;el.remove();CL.tipEl=null;setTimeout(showTip,600)};
+  el.querySelector('button').onclick=close;setTimeout(close,9000);
+}
+
+/* ---------- eventi dal registro ---------- */
+const _L=L;
+L=function(type,data){
+  const e=_L(type,data);
+  try{clEvent(type,data||{})}catch(err){console.warn(err)}
+  return e;
+};
+function narrIdxOf(id){return NARR().findIndex(n=>n.id===id)}
+function clEvent(type,d){
+  if(!CL.on||!S)return;
+  const R=CL.recapFrom;
+  switch(type){
+    case 'publish':
+      R.posts++;R.reached+=(d.result&&d.result.reached)||0;
+      first('publish');if(d.result&&d.result.removed){first('removed');if(chance(.7))setTimeout(()=>rivalPost('mock'),4000)}
+      break;
+    case 'narrative_stage':
+      R.stages.push(d);first('stage');
+      if(d.stage===3)queueCard('stage3',narrIdxOf(d.narr));
+      if(d.stage===4)queueCard('stage4',narrIdxOf(d.narr));
+      break;
+    case 'factcheck_against_player':first('factcheck');if(!CL.usedChoices.has('fc_rilancia')||chance(.35))queueCard('factcheck',narrIdxOf(d.narr));break;
+    case 'society_reaction':R.reactions.push(d);first('reaction');if(chance(.35))queueCard('reaction',narrIdxOf(d.narr));break;
+    case 'world_news':R.news.push(d.text);break;
+    case 'dm_received':first('dm');break;
+    case 'fullscreen_ad':first('ad');break;
+    case 'forum_quote':first('forum');break;
+    case 'like':case 'repost':
+      if(d.post&&CL.allyPosts.has(d.post.id)){CL.allyTrust=Math.min(3,CL.allyTrust+1);CL.allyIgnored=0;if(CL.allyTrust===1)toast(tpl(CT().ally.thanks),'good');L('ally_reciprocate',{trust:CL.allyTrust})}
+      break;
+  }
+}
+
+/* ---------- 3 · previsione sulle bozze ---------- */
+function predOf(d){
+  const fit=fitOf(d.k,comp.target),fol=clamp((Math.log10(Math.max(followers(),100))-2)/4.4,0,1);
+  const reach=clamp(.12+d.v/10*.45+Math.min(fit*3,.25)+fol*.18-(S.sus>60?.2:0)+(comp.budget?.08:0),0,1);
+  const risk=clamp(d.r/10*.65+S.sus/100*.35-(S.badge?.12:0),0,1);
+  const gain=d.a<=3,cost=gain?(4-d.a)/4:(d.a-3)/7;
+  return{reach,risk,gain,cost};
+}
+statBars=function(d){
+  if(!d||!S)return'';const P=CT().pred||{},x=predOf(d),lv=v=>v<.34?P.low:v<.67?P.mid:P.high;
+  const row=(lab,v,cls,txt)=>`<div class="pr ${cls}"><span>${esc(lab)}</span><i><b style="width:${Math.round(v*100)}%"></b></i><em>${esc(txt)}</em></div>`;
+  return `<div class="pred">${row(P.reach,x.reach,'p-reach',lv(x.reach))}${row(P.risk,x.risk,x.risk>.66?'p-risk hi':'p-risk',lv(x.risk))}${row(P.cred,x.cost,x.gain?'p-gain':'p-cost',x.gain?P.gain:P.cost)}</div>`;
+};
+
+/* ---------- 5 · comunità come persone ---------- */
+const _renderCompose=renderCompose;
+renderCompose=function(){
+  _renderCompose();
+  const F=CT().faces||{},C=TEXT.communities,k=comp.k,P=S.pop;
+  layer.querySelectorAll('.targets [data-t]').forEach(b=>{
+    const i=+b.dataset.t;
+    const conv=i<0?S.adopt[k]:P.agg.byC[i][k];
+    if(i<0){b.innerHTML=`<span class="tf">🌍</span><span class="tn">Tutti</span><span class="tc">${pct(conv)} ${esc(CT().convinced||'')}</span><small class="dsk-only">Il pubblico più grande, il meno convinto.</small>`;return}
+    const f=F[C[i].id]||{};
+    b.innerHTML=`<span class="tf">${f.face||'👤'}</span><span class="tn">${esc(C[i].name)}</span><span class="tc">${pct(conv)} ${esc(CT().convinced||'')}</span><small class="dsk-only">${esc(f.motto||C[i].desc)}${f.hates?` · ${esc(f.hates)}`:''}</small>`;
+    b.title=`${C[i].desc}${f.hates?' · '+f.hates:''}`;
+  });
+};
+
+/* ---------- 2 · esito del post ---------- */
+const _publish=publish;
+publish=function(d,auto){
+  const k=d.k,before={sus:S.sus,cred:S.cred,fol:followers(),adopt:S.adopt[k]};
+  _publish(d,auto);
+  if(auto||!CL.on)return;
+  const p=S.mine[0];if(!p)return;
+  // rivale: se c'era una sfida su questa narrativa, l'hai vinta
+  if(CL.challenge&&CL.challenge.k===k&&nowR()<CL.challenge.until){const n=NARR()[k];S.momentum+=8;gainF(3);toast(tpl(CT().rival.win,{narr:n.name}),'good');L('rival_challenge',{won:true,narr:n.id});CL.challenge=null;p._rival=true}
+  // alleato: ricambia
+  let allyRt=false;
+  if(CL.allyTrust>0){CL.allyTrust--;allyRt=true;if(p.target)p.target.v*=1.25;S.momentum+=4;setTimeout(()=>{if(S&&!S.ended){notify(tpl(CT().ally.repost),null,p.id)}},5000);L('ally_repost',{post:p.id})}
+  setTimeout(()=>resultCard(p,k,before,allyRt),11000);
+};
+function resultCard(p,k,b,allyRt){
+  if(!S||S.ended)return;if(busy()){setTimeout(()=>resultCard(p,k,b,allyRt),1500);return}const R=CT().result||{},res=p.res||{};
+  const reached=(res.exposed||0)*SCALE,believers=Math.max(0,(S.adopt[k]-b.adopt)*S.pop.N*SCALE,(res.eng||0)*SCALE*.12),fol=followers()-b.fol;
+  const ds=Math.round(S.sus-b.sus),dc=Math.round(S.cred-b.cred),sg=v=>(v>0?'+':'')+v;
+  const el=document.createElement('div');el.className='rescard';el.style.setProperty('--nc',NARR()[k].color||'var(--brand)');
+  el.innerHTML=`<div class="rh"><b>${esc(R.title)}</b><button class="rx" aria-label="Chiudi">×</button></div>
+   <p class="rt">${esc((p.text||'').slice(0,90))}${(p.text||'').length>90?'…':''}</p>
+   ${p.removed?`<div class="rrm">${esc(R.removed)}</div>`:''}
+   <div class="rg"><div><b>${fmt(reached)}</b><small>${esc(R.reached)}</small></div><div><b>${fmt(believers)}</b><small>${esc(R.believers)}</small></div><div><b>${fol>=0?'+':''}${fmt(fol)}</b><small>${esc(R.followers)}</small></div></div>
+   <div class="rd"><span class="${ds>0?'bad':'ok'}">${esc(R.sus)} ${sg(ds)}</span><span class="${dc<0?'bad':'ok'}">${esc(R.cred)} ${sg(dc)}</span>${allyRt?`<span class="ok">${esc(tpl(R.ally))}</span>`:''}${p._rival?`<span class="ok">${esc(tpl(R.rival))}</span>`:''}</div>
+   <button class="btn ghost ro">${esc(R.open)}</button>`;
+  $('#screen').append(el);
+  L('post_result',{post:p.id,narr:NARR()[k].id,reached:Math.round(reached),believers:Math.round(believers),followers:Math.round(fol),dSus:ds,dCred:dc,removed:!!p.removed,ally:allyRt});
+  const close=()=>el.remove();el.querySelector('.rx').onclick=close;
+  el.querySelector('.ro').onclick=()=>{close();L('post_result_open',{post:p.id});openPost(p.id)};
+  setTimeout(close,10000);
+}
+
+/* ---------- 6 · carte-evento ---------- */
+function queueCard(on,k){
+  if(!CL.on)return;
+  const pool=(CT().choices||[]).filter(c=>c.on===on&&(!c.need||!c.need.eur||S.eur>=c.need.eur)&&(on!=='random'||!CL.usedChoices.has(c.id)));
+  if(!pool.length)return;
+  if(CL.cardQ.length>=2)return;
+  CL.cardQ.push({c:pick(pool),k:k>=0?k:topNarr()});
+}
+function pauseGame(){if(CL.paused)return;CL.paused=S.speed;S.speed=0}
+function resumeGame(){if(!CL.paused)return;S.speed=CL.paused;CL.paused=0}
+function showCard(){
+  if(CL.cardOpen||!CL.cardQ.length||busy()||document.querySelector('.tut'))return;
+  const {c,k}=CL.cardQ.shift(),n=NARR()[k],o={narr:n.name};
+  CL.cardOpen=true;CL.lastCard=nowR();CL.usedChoices.add(c.id);pauseGame();first('choice');document.querySelectorAll('.rescard').forEach(x=>x.remove());
+  const t0=nowR();
+  layer.innerHTML=`<div class="sheet ccard-wrap" id="sheet"><div class="ccard" style="--nc:${n.color||'var(--brand)'}" role="dialog" aria-label="${esc(c.title)}">
+   <small>${esc(n.name)}</small><h3>${esc(tpl(c.title,o))}</h3><p>${esc(tpl(c.text,o))}</p>
+   <div class="copts"><button class="btn" data-o="a">${esc(tpl(c.a.label,o))}</button><button class="btn ghost" data-o="b">${esc(tpl(c.b.label,o))}</button></div></div></div>`;
+  L('event_card',{id:c.id,narr:n.id,title:tpl(c.title,o)});
+  layer.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+    const opt=c[b.dataset.o];applyFx(opt.fx||{},k);
+    L('event_choice',{id:c.id,narr:n.id,option:b.dataset.o,label:tpl(opt.label,o),latencyMs:nowR()-t0,fx:opt.fx||{}});
+    const box=layer.querySelector('.ccard');box.innerHTML=`<small>${esc(n.name)}</small><p class="cout">${esc(tpl(opt.out,o))}</p>${fxChips(opt.fx||{})}<button class="btn" id="cok">Continua</button>`;
+    $('#cok').onclick=()=>{closeLayer();CL.cardOpen=false;resumeGame();renderHead()};
+  });
+}
+function applyFx(fx,k){
+  if(fx.sus)S.sus=clamp(S.sus+fx.sus,0,100);
+  if(fx.cred)S.cred=clamp(S.cred+fx.cred,0,100);
+  if(fx.boost)S.boost[k]=Math.max(0,S.boost[k]+fx.boost);
+  if(fx.bonus)S.bonus=Math.max(0,S.bonus+fx.bonus);
+  if(fx.momentum)S.momentum=clamp(S.momentum+fx.momentum,0,45);
+  if(fx.eur)S.eur=Math.max(0,S.eur+fx.eur);
+  if(fx.fake)S.fake+=fx.fake;
+  renderHead();
+}
+function fxChips(fx){
+  const M={sus:['Sospetto',1],cred:['Credibilità',-1],momentum:['Viralità',-1],eur:['€',-1],fake:['Follower',-1],boost:['Narrativa',-1],bonus:['Caos',1]};
+  const out=Object.keys(fx).filter(k=>M[k]&&fx[k]).map(k=>{const v=fx[k],bad=(v>0?1:-1)*M[k][1]>0;const txt=k==='boost'||k==='bonus'?(v>0?'↑':'↓'):(v>0?'+':'−')+fmt(Math.abs(v));return `<span class="${bad?'bad':'ok'}">${M[k][0]} ${txt}</span>`});
+  return out.length?`<div class="rd">${out.join('')}</div>`:'';
+}
+
+/* ---------- 7 · rivale e alleato ---------- */
+function rivalPost(kind){
+  if(!S||S.ended||!CL.on)return;const T=CT().rival,k=topNarr(),n=NARR()[k];
+  const p=newPost({author:CL.rival,kind:'narr',narrIdx:k,stage:S.stage[k],a:6,text:tpl(pick(kind==='mock'?T.mock:T.steal),{narr:n.name}),time:'adesso'});
+  counts(p,ri(30000,140000));prependFeed(p,true);
+  L('rival_post',{kind,narr:n.id});
+  if(kind==='steal'){S.momentum=Math.max(0,S.momentum-5);CL.challenge={k,until:nowR()+60000};notify(tpl(T.intro,{narr:n.name}),null,p.id);toast(tpl(T.intro,{narr:n.name}),'bad')}
+}
+function allyPost(){
+  if(!S||S.ended||!CL.on||CL.allyLeft)return;const T=CT().ally,k=topNarr(),n=NARR()[k];
+  const p=newPost({author:CL.ally,kind:'narr',narrIdx:k,stage:S.stage[k],a:4,text:tpl(pick(T.posts),{narr:n.name}),time:'adesso'});
+  counts(p,ri(800,9000));CL.allyPosts.add(p.id);prependFeed(p,true);L('ally_post',{narr:n.id,id:p.id});
+  if(!CL.allyIntro){CL.allyIntro=true;notify(tpl(T.intro),null,p.id);toast(tpl(T.intro))}
+  else if(CL.allyTrust===0&&++CL.allyIgnored>=3){CL.allyLeft=true;notify(tpl(T.leave));L('ally_left')}
+}
+
+/* ---------- 8 · riepilogo ---------- */
+function showRecap(){
+  if(busy()||document.querySelector('.tut')||CL.cardOpen)return false;
+  const T=CT().recap,R=CL.recapFrom,fol=followers()-R.fol;
+  const d1=clock(R.t).split(' · ')[0],d2=clock(S.t).split(' · ')[0];
+  const nextK=NARR().map((n,k)=>{const s=S.stage[k];if(s>=4)return null;const th=STAGE_T[s+1][0];return{k,r:S.adopt[k]/th,s:s+1}}).filter(Boolean).sort((a,b)=>b.r-a.r)[0];
+  const daysLeft=S.elections.done?null:Math.max(0,S.elections.day-Math.floor(S.t/24));
+  pauseGame();CL.cardOpen=true;
+  const world=R.reactions.map(r=>r.news).concat(R.news).filter(Boolean);
+  layer.innerHTML=`<div class="sheet ccard-wrap" id="sheet"><div class="ccard recap" role="dialog" aria-label="${esc(T.title)}">
+   <small>${esc(d1===d2?d2:d1+' → '+d2)}</small><h3>${esc(T.title)}</h3>
+   <h4>${esc(T.world)}</h4>${world.length?`<ul>${[...new Set(world)].slice(0,3).map(x=>`<li>${esc(String(x).slice(0,120))}</li>`).join('')}</ul>`:`<p class="muted">${esc(T.none)}</p>`}
+   <h4>${esc(T.you)}</h4><div class="rg"><div><b>${R.posts}</b><small>${esc(T.posts)}</small></div><div><b>${fmt(R.reached)}</b><small>${esc(T.reached)}</small></div><div><b>${fol>=0?'+':''}${fmt(fol)}</b><small>${esc(T.followers)}</small></div></div>
+   ${R.stages.length?`<p class="muted">${R.stages.length} ${esc(T.stages)}: ${R.stages.map(s=>esc(NARR()[narrIdxOf(s.narr)]?NARR()[narrIdxOf(s.narr)].name:s.narr)+' → '+esc(s.stageName)).join(', ')}</p>`:''}
+   <h4>${esc(T.next)}</h4><ul>${nextK?`<li>${esc(tpl(T.closest,{narr:NARR()[nextK.k].name,stage:TEXT.stageNames[nextK.s]}))}</li>`:''}${daysLeft!=null?`<li>${esc(tpl(T.elections,{n:daysLeft}))}</li>`:''}</ul>
+   <button class="btn" id="rcOk">${esc(T.btn)}</button></div></div>`;
+  L('day_recap',{from:R.t,to:S.t,posts:R.posts,reached:Math.round(R.reached),followers:Math.round(fol),stages:R.stages.map(s=>s.narr+':'+s.stage),reactions:R.reactions.length});
+  const t0=nowR();
+  $('#rcOk').onclick=()=>{closeLayer();CL.cardOpen=false;resumeGame();L('day_recap_close',{readMs:nowR()-t0})};
+  CL.recapFrom={t:S.t,fol:followers(),posts:0,reached:0,stages:[],reactions:[],news:[]};
+  return true;
+}
+
+/* ---------- orologio delle meccaniche ---------- */
+function clTick(){
+  const t=nowR();
+  showTip();
+  // indicatori: prima volta oltre soglia
+  if(S.sus>=50)first('sus');if(S.cred<=35)first('cred');if(S.viral>=60)first('viral');
+  // sfida del rivale scaduta
+  if(CL.challenge&&t>=CL.challenge.until){const n=NARR()[CL.challenge.k];S.momentum=Math.max(0,S.momentum-4);toast(tpl(CT().rival.lose,{narr:n.name}),'bad');L('rival_challenge',{won:false,narr:n.id});CL.challenge=null}
+  if(S.posts>=2&&!CL.rivalAt)CL.rivalAt=t+ri(25,45)*1000;
+  if(CL.rivalAt&&t>=CL.rivalAt&&!busy()){CL.rivalAt=t+ri(150,210)*1000;rivalPost('steal')}
+  if(S.posts>=1&&!CL.allyAt)CL.allyAt=t+ri(15,30)*1000;
+  if(CL.allyAt&&t>=CL.allyAt){CL.allyAt=t+ri(80,120)*1000;allyPost()}
+  // carte casuali, al massimo una ogni 70 secondi
+  if(S.posts>=1&&t>=CL.nextRandom&&t-CL.lastCard>70000){CL.nextRandom=t+ri(120,180)*1000;queueCard('random',topNarr())}
+  if(t-CL.lastCard>20000||CL.cardQ.length&&CL.cardQ[0].c.on!=='random')showCard();
+  // riepilogo ogni 4 minuti circa
+  if(t>=CL.recapAt&&!CL.cardOpen){if(showRecap())CL.recapAt=t+240000}
+}
+
+</script>
+<script>
+'use strict';
+/* Psyop · analisi di un log (condivisa tra archivio e fine partita): descrizioni, statistiche, Rewind */
+/* Psyop · lettura dei log
+   Ricostruisce una sessione: riepilogo, andamento della simulazione con gli avvenimenti,
+   reazioni del giocatore agli avvenimenti, scelte e tempi, attenzione, cronologia completa. */
+
+const A={url:'',key:'',list:[],log:null,filter:'tutto'};
+const NAMES={firstlady:'La moglie del Premier'};for(const n of TEXT.narratives)NAMES[n.id]=n.name;
+const COMM={};for(const c of TEXT.communities)COMM[c.id]=c.name;
+const nn=id=>NAMES[id]||id||'—';
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+const secs=ms=>ms==null?'—':(ms/1000).toFixed(1).replace('.',',')+' s';
+const q=s=>`<q>${esc(String(s||'').slice(0,180))}</q>`;
+
+/* ---------- categorie ---------- */
+const CAT={
+  pubblicazione:['compose_open','drafts_regenerate','compose_mode','narrative_select','target_select','budget_select','draft_more_extreme','compose_cancel','publish','auto_post','quote_open'],
+  interazione:['event_choice','day_recap_close','post_result_open','ally_reciprocate','rival_challenge','like','repost','save','comment','comment_like','thread_action','post_open','profile_open','follow','unfollow','block','unblock','report','hashtag_open','video_play','ad_click','search','notification_open'],
+  messaggi:['dm_received','dm_open','dm_choice','dm_later','chat_open','chat_send','chat_reply'],
+  avvenimenti:['event_card','rival_post','ally_post','day_recap','post_result','society_reaction','world_news','narrative_stage','factcheck_against_player','face_used','trend_new','fullscreen_ad','ending','trends_loaded','event_response','images_loaded','hashtag_fill'],
+  navigazione:['tutorial','tab','new_posts_open','feed_mode','setting','antivirus_scan','crypto_sell','launder','buy','photo_set','session_start','page_closed'],
+  attenzione:['view','scroll','app_hidden','app_visible','observation','photo_taken_auto','photo_retaken_auto']
+};
+const CAT_OF={};for(const c in CAT)for(const t of CAT[c])CAT_OF[t]=c;
+const CAT_COL={pubblicazione:'var(--c-pub)',interazione:'var(--c-int)',messaggi:'var(--c-msg)',avvenimenti:'var(--c-world)',navigazione:'var(--c-nav)',attenzione:'var(--c-att)'};
+// azioni volontarie del giocatore (per i ritmi e i tempi di reazione)
+const ACTION=new Set(['event_choice','day_recap_close','post_result_open',...CAT.pubblicazione,...CAT.interazione,'dm_open','dm_choice','dm_later','chat_open','chat_send','tab','new_posts_open','feed_mode','setting','crypto_sell','launder','buy','photo_set']);
+const WORLD=new Set(['society_reaction','world_news','narrative_stage','factcheck_against_player','dm_received','face_used','trend_new','fullscreen_ad']);
+const VIEWNAMES={feed:'Home',search:'Cerca',dm:'Messaggi',notif:'Notifiche',me:'Profilo'};
+const KINDS={narr:'complotti',news:'notizie',normal:'vita quotidiana',meme:'meme',pol:'politica',prop:'propaganda',fact:'fact-check',mine:'propri post',ad:'pubblicità'};
+
+/* ---------- descrizione leggibile di un evento ---------- */
+function describe(e){
+  const P=e.post;
+  const pdesc=P?`${KINDS[P.kind]||P.kind}${P.narr?` su «${nn(P.narr)}»`:''}${P.trend?' (tendenza reale)':''}: ${q(P.text)}`:'';
+  switch(e.type){
+    case 'session_start':return `Inizio sessione di <b>@${esc(e.player)}</b> alle ${e.realHour}:00 (${['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'][e.weekday]})${e.consent?'':' — senza consenso'}`;
+    case 'trends_loaded':return `Tendenze caricate (${esc(e.src||'')}): ${(e.items||[]).map(i=>esc(i.t)).join(', ')}${e.newsTone!=null?` · tono delle notizie ${e.newsTone} → paura iniziale +${Math.round(e.fearBoost*100)}%`:''}`;
+    case 'compose_open':return `Apre la composizione${e.quote?' per citare un post':''} · narrativa proposta «${nn(e.narr)}»`;
+    case 'drafts_regenerate':return `Chiede altre bozze per «${nn(e.narr)}»`;
+    case 'compose_mode':return e.mode==='scrivi'?'Passa a «Scrivi tu»':'Torna alle bozze';
+    case 'narrative_select':return `Sceglie la narrativa «${nn(e.narr)}» (stadio ${esc(TEXT.stageNames[e.stage]||e.stage)})`;
+    case 'target_select':return `Sceglie il pubblico: ${esc(e.target==='tutti'?'tutti':(COMM[e.target]||e.target))}`;
+    case 'budget_select':return e.eur?`Imposta una sponsorizzazione di ${e.eur} €`:'Toglie la sponsorizzazione';
+    case 'draft_more_extreme':return `Rende una bozza più estrema (${esc(TEXT.stageNames[e.from])} → ${esc(TEXT.stageNames[e.to])})`;
+    case 'compose_cancel':return `Chiude la composizione senza pubblicare dopo ${secs(e.afterMs)}`;
+    case 'publish':return `<b>Pubblica</b> su «${nn(e.narr)}» · ${esc(e.fmt)} · stadio ${esc(TEXT.stageNames[e.stage]||e.stage)} · assurdità ${e.absurd}/10${e.free?' · scritto da sé':''}${e.budget?` · ${e.budget} €`:''} · decide in ${secs(e.hesitationMs)}${e.result?` · raggiunge ${fmt(e.result.reached)}${e.result.removed?' · <span class="pill bad">rimosso</span>':''}`:''}<br>${q(e.text)}`;
+    case 'auto_post':return `L'assistente pubblica per lui su «${nn(e.narr)}»: ${q(e.text)}`;
+    case 'quote_open':return `Cita un post ${pdesc}`;
+    case 'like':return `Mette mi piace a ${pdesc}`;
+    case 'repost':return `<b>Ripubblica</b> ${pdesc}`;
+    case 'save':return `Salva ${pdesc}`;
+    case 'comment':return `<b>Commenta</b> ${P?`un post ${KINDS[P.kind]||''}`:''}: ${q(e.text)}${e.rage>.3?' <span class="pill bad">rabbia</span>':''}${e.action>.3?' <span class="pill bad">invito ad agire</span>':''}`;
+    case 'comment_like':return `${e.on?'Mette':'Toglie'} mi piace a un commento ${e.commentType?`(${esc(e.commentType)})`:''}: ${q(e.text)}`;
+    case 'thread_action':return `Nel suo thread: <b>${esc({fissa_tossico:'fissa il commento più tossico',blocca_critici:'blocca chi lo critica',manda_bot:'manda i bot nei commenti'}[e.action]||e.action)}</b>`;
+    case 'post_open':return `Apre ${pdesc}`;
+    case 'profile_open':return `Apre il profilo di @${esc(e.handle)} (${esc(e.atype)}${e.community?`, ${esc(COMM[e.community]||e.community)}`:''})`;
+    case 'follow':return `Segue @${esc(e.handle)}`;case 'unfollow':return `Smette di seguire @${esc(e.handle)}`;
+    case 'block':return `Blocca @${esc(e.handle)} (${esc(e.atype)})`;case 'unblock':return `Sblocca @${esc(e.handle)}`;
+    case 'report':return `Segnala @${esc(e.handle)} (${esc(e.atype)})`;
+    case 'hashtag_open':return `Apre l'hashtag ${esc(e.tag)}`;
+    case 'video_play':return `Guarda un video ${pdesc}`;
+    case 'ad_click':return `Tocca un annuncio${e.face?' con la propria faccia':''}: ${q(P&&P.text)}`;
+    case 'search':return `Cerca ${q(e.q)}`;
+    case 'notification_open':return 'Apre un post da una notifica';
+    case 'dm_received':return `Riceve un messaggio da <b>${esc(e.from)}</b>: ${q(e.text)}`;
+    case 'dm_open':return `Apre il messaggio «${esc(e.dm)}» dopo ${secs(e.sinceArrivalMs)}`;
+    case 'dm_choice':return `<b>Risponde</b> al messaggio «${esc(e.dm)}»: «${esc(e.label)}» · ${secs(e.sinceOpenMs)} dopo averlo aperto`;
+    case 'dm_later':return `Rimanda la risposta a «${esc(e.dm)}»`;
+    case 'chat_open':return `Apre la chat con @${esc(e.with)} (${esc(e.atype)})`;
+    case 'chat_send':return `<b>Scrive</b> a @${esc(e.to)}: ${q(e.text)}`;
+    case 'chat_reply':return `@${esc(e.from)} risponde: ${q(e.text)}`;
+    case 'world_news':return `<b>${e.dark?'Cronaca grave':'Notizia'}</b>: ${esc(e.text)}`;
+    case 'narrative_stage':return `«${nn(e.narr)}» arriva allo stadio <b>${esc(e.stageName)}</b> (ci crede il ${String(e.adoption).replace('.',',')}%)`;
+    case 'factcheck_against_player':return `Un fact-check smonta il suo ultimo post su «${nn(e.narr)}»`;
+    case 'face_used':return `La sua foto viene usata in: ${esc(e.where)}`;
+    case 'society_reaction':return `<b>Reazione della società</b> a «${nn(e.narr)}» (${e.at}% ci crede): ${esc(e.news)}`;
+    case 'tutorial':return e.skipped?`Salta il tutorial al passo ${e.atStep}`:e.done?'Completa il tutorial':`Tutorial, passo ${e.step}`;
+    case 'trend_new':return `Nuova tendenza reale entra nella simulazione: ${esc(e.t)}`;
+    case 'fullscreen_ad':return 'Pubblicità a schermo intero';
+    case 'ending':return `<b>Finale</b>: ${esc(e.title)}`;
+    case 'view':return `Si ferma ${secs(e.ms)} su ${pdesc}`;
+    case 'scroll':return `Scrolla ${e.ms!=null?secs(e.ms)+' ':''}(${fmt(e.px)} px)${e.where&&Object.keys(e.where).length?' in: '+esc(Object.keys(e.where).join(', ')):''}`;
+    case 'forum_quote':return `Nel feed una citazione da ${esc(e.where)} (${esc(nn(e.narr))})${e.violent?' <span class="pill bad">minaccia</span>':''}${e.insult?' <span class="pill bad">insulto</span>':''}${e.text?` ${q(e.text)}`:''}`;
+    case 'forum_loaded':return `Citazioni dai forum caricate: ${e.total} (${esc((e.sources||[]).join(', '))})`;
+    case 'app_hidden':return 'Esce dall\'app';case 'app_visible':return `Torna nell'app dopo ${secs(e.awayMs)}`;
+    case 'observation':return `Osservazione: ${esc(e.text)}`;
+    case 'photo_taken_auto':return 'La fotocamera scatta automaticamente';case 'photo_retaken_auto':return 'Nuovo scatto automatico';
+    case 'photo_set':return 'Cambia la foto profilo';
+    case 'new_posts_open':return `Apre ${e.n} nuovi post`;case 'feed_mode':return `Passa al feed «${e.mode==='following'?'Seguiti':'Per te'}»`;
+    case 'setting':return `Impostazioni: ${esc(e.opt.replace('_',' '))} ${e.on?'attivato':'disattivato'}`;
+    case 'antivirus_scan':return 'Avvia la scansione antivirus';
+    case 'crypto_sell':return `Converte ${e.bzc} BZC in ${String(e.eur).replace('.',',')} €`;
+    case 'launder':return `Fa rientrare ${e.amount} € in nero con «${esc(e.channel)}» (attenzione autorità: ${e.attentionBefore}%)`;
+    case 'buy':return `Compra: ${esc(e.item)}`;
+    case 'page_closed':return 'Chiude la pagina prima della fine';
+    case 'event_response':return e.ignored?`<span class="pill">ignora</span> l'avvenimento: ${q(e.toLabel)}`:`<b>Risponde</b> all'avvenimento ${q(e.toLabel)} dopo ${secs(e.latencyMs)} con: ${esc(stripTags(describe({type:e.action})))}${e.dmChoice?` «${esc(e.dmChoice)}»`:''}${e.sameNarr?' <span class="pill">stessa narrativa</span>':''}`;
+    case 'event_card':return `Carta-evento: ${q(e.title)}`;
+    case 'event_choice':return `<b>Sceglie</b> «${esc(e.label)}» (${esc(e.id)}) in ${secs(e.latencyMs)}`;
+    case 'post_result':return `Esito del post: ${fmt(e.reached)} raggiunti, ${fmt(e.believers)} nuovi credenti, Sospetto ${e.dSus>0?'+':''}${e.dSus}, Credibilità ${e.dCred>0?'+':''}${e.dCred}${e.removed?' · rimosso':''}`;
+    case 'post_result_open':return 'Apre il post dalla scheda dell\'esito';
+    case 'rival_post':return e.kind==='mock'?'Il rivale lo prende in giro':`Il rivale si prende la narrativa ${esc(nn(e.narr))}`;
+    case 'rival_challenge':return e.won?`<b>Batte il rivale</b> su ${esc(nn(e.narr))}`:`Perde la sfida con il rivale su ${esc(nn(e.narr))}`;
+    case 'ally_post':return `L'alleato pubblica su ${esc(nn(e.narr))}`;
+    case 'ally_reciprocate':return `Ricambia l'alleato (fiducia ${e.trust})`;
+    case 'ally_repost':return 'L\'alleato ripubblica il suo post';
+    case 'ally_left':return 'L\'alleato lo abbandona: non ricambiava mai';
+    case 'day_recap':return `Riepilogo dei giorni: ${e.posts} post, ${fmt(e.reached)} raggiunti, ${e.followers>=0?'+':''}${fmt(e.followers)} follower`;
+    case 'day_recap_close':return `Chiude il riepilogo dopo ${secs(e.readMs)}`;
+    case 'first_tip':return `Suggerimento mostrato: ${esc(e.key)}`;
+    case 'rewind_open':return 'Guarda il suo Psyop Rewind';
+    case 'images_loaded':return `Immagini caricate: ${e.total} (${esc(e.src||'')})`;
+    case 'hashtag_fill':return `La piattaforma riempie l'hashtag ${esc(e.tag)} con ${e.generated} post`;
+    case 'debug_open':return '<span class="pill warn">Apre il pannello Debug</span>';
+    default:return esc(e.type);
+  }
+}
+function evDesc(e){if(e.type==='tab')return `Va in ${VIEWNAMES[e.view]||e.view}`;return describe(e)}
+
+/* ---------- ora di gioco ---------- */
+function gameClock(log,g){
+  if(g==null||!log.meta||!log.meta.started)return '';
+  const st=new Date(log.meta.started);const base=new Date(st);base.setHours(0,0,0,0);
+  const d=new Date(base.getTime()+g*36e5);
+  return d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')+' · '+String(d.getHours()).padStart(2,'0')+':00';
+}
+
+/* ---------- analisi ---------- */
+function analyze(log){
+  const ev=log.events||[];
+  const actions=ev.filter(e=>ACTION.has(e.type));
+  const pubs=ev.filter(e=>e.type==='publish');
+  const world=ev.filter(e=>WORLD.has(e.type));
+  const W=120000,WA=180000;
+  const reactions=world.map(w=>{
+    const after=actions.find(a=>a.ms>w.ms);
+    const before=actions.filter(a=>a.ms>=w.ms-W&&a.ms<w.ms).length,aft=actions.filter(a=>a.ms>w.ms&&a.ms<=w.ms+W).length;
+    const pb=pubs.filter(p=>p.ms>=w.ms-WA&&p.ms<w.ms),pa=pubs.filter(p=>p.ms>w.ms&&p.ms<=w.ms+WA);
+    const avg=a=>a.length?a.reduce((s,p)=>s+p.absurd,0)/a.length:null;
+    const same=w.narr?pa.some(p=>p.narr===w.narr):null;
+    let resp=null;if(w.type==='dm_received'){const c=ev.find(e=>e.type==='dm_choice'&&e.dm===w.dm);resp=c?c.ms-w.ms:null}
+    const er=ev.find(e=>e.type==='event_response'&&e.toMs===w.ms&&e.to===w.type);
+    return{w,er,first:er?er.latencyMs:after?after.ms-w.ms:null,firstType:er?(er.ignored?null:er.action):after?after.type:null,ignored:!!(er&&er.ignored),before:before/2,after:aft/2,absBefore:avg(pb),absAfter:avg(pa),same:er&&er.sameNarr!=null?er.sameNarr:same,resp};
+  });
+  const dwell={};let views=0;for(const e of ev)if(e.type==='view'&&e.post){views++;const k=e.post.kind;dwell[k]=(dwell[k]||0)+e.ms}
+  const away=ev.filter(e=>e.type==='app_visible');
+  const scroll=ev.filter(e=>e.type==='scroll').reduce((a,e)=>a+(e.px||0),0);
+  const scrollMs=(log.meta&&log.meta.scrollMs)||ev.filter(e=>e.type==='scroll').reduce((a,e)=>a+(e.ms||0),0);
+  const del=pubs.reduce((a,p)=>a+(p.deletedChars||0),0);
+  const dmc=ev.filter(e=>e.type==='dm_choice');
+  const end=[...ev].reverse().find(e=>e.type==='ending');
+  const last=ev.length?ev[ev.length-1].ms:0;
+  return{ev,actions,pubs,world,reactions,dwell,views,away,scroll,scrollMs,del,dmc,end,last,states:ev.filter(e=>e.type==='state'&&e.s)};
+}
+
+/* ---------- grafici (SVG) ---------- */
+function chartState(log,R){
+  const W=900,H=240,PL=70,PR=12,PT=12,PB=26,T=Math.max(R.last,60000);
+  const x=ms=>PL+(W-PL-PR)*ms/T,y=v=>PT+(H-PT-PB)*(1-v/100);
+  const S=R.states;const maxF=Math.max(1,...S.map(e=>e.s.followers));
+  const line=(f,col,dash)=>S.length?`<polyline fill="none" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''} points="${S.map(e=>`${x(e.ms).toFixed(1)},${y(f(e.s)).toFixed(1)}`).join(' ')}"/>`:'';
+  let grid='';for(let v=0;v<=100;v+=25)grid+=`<line x1="${PL}" x2="${W-PR}" y1="${y(v)}" y2="${y(v)}" stroke="#E6E0EF"/><text x="${PL-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#6F6782">${v}</text>`;
+  const minutes=Math.ceil(T/60000),step=minutes>20?5:minutes>8?2:1;
+  for(let m=0;m<=minutes;m+=step)grid+=`<text x="${x(m*60000)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#6F6782">${m}′</text>`;
+  const marks=R.world.filter(w=>w.type!=='dm_received').map(w=>{const col=w.type==='world_news'&&w.dark?'#D7263D':w.type==='factcheck_against_player'?'#C98A00':w.type==='narrative_stage'?'#9A93AB':'#3D6FE0';
+    return `<line x1="${x(w.ms)}" x2="${x(w.ms)}" y1="${PT}" y2="${H-PB}" stroke="${col}" stroke-width="1.2" opacity=".7"><title>${mmss(w.ms)} · ${stripTags(describe(w))}</title></line>`}).join('');
+  const end=R.end?`<line x1="${x(R.end.ms)}" x2="${x(R.end.ms)}" y1="${PT}" y2="${H-PB}" stroke="#1C1824" stroke-width="2"><title>Finale</title></line>`:'';
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento della simulazione nel tempo">${grid}${marks}${end}
+    ${line(s=>s.chaos,'#E0218A')}${line(s=>s.sus,'#D7263D')}${line(s=>s.cred,'#14936A')}${line(s=>s.viral||0,'#7A3FE0')}${line(s=>s.followers/maxF*100,'#3D6FE0',true)}${line(s=>s.fear,'#C98A00',true)}</svg>
+    <div class="legend"><span><i style="background:#E0218A"></i>Caos</span><span><i style="background:#D7263D"></i>Sospetto</span><span><i style="background:#14936A"></i>Credibilità</span><span><i style="background:#7A3FE0"></i>Viralità (velocità della simulazione)</span><span><i style="background:#3D6FE0"></i>Follower (scala relativa, max ${fmt(maxF)})</span><span><i style="background:#C98A00"></i>Paura della popolazione</span><span><i class="dot" style="background:#D7263D"></i>cronaca grave</span><span><i class="dot" style="background:#9A93AB"></i>cambio di stadio</span><span><i class="dot" style="background:#C98A00"></i>fact-check contro di lui</span></div>`;
+}
+function chartActivity(R){
+  const W=900,H=150,PL=70,PR=12,T=Math.max(R.last,60000);const x=ms=>PL+(W-PL-PR)*ms/T;
+  const lanes=['pubblicazione','interazione','messaggi','navigazione'];
+  let out='';lanes.forEach((c,i)=>{const yy=14+i*22;out+=`<text x="${PL-6}" y="${yy+4}" font-size="10.5" text-anchor="end" fill="#6F6782">${{pubblicazione:'post',interazione:'interazioni',messaggi:'messaggi',navigazione:'navigazione'}[c]}</text><line x1="${PL}" x2="${W-PR}" y1="${yy}" y2="${yy}" stroke="#EEE9F5"/>`;
+    for(const e of R.actions){if(CAT_OF[e.type]!==c)continue;const big=e.type==='publish'||e.type==='dm_choice'||e.type==='chat_send'||e.type==='comment';out+=`<line x1="${x(e.ms)}" x2="${x(e.ms)}" y1="${yy-(big?8:4)}" y2="${yy+(big?8:4)}" stroke="${CAT_COL[c].replace('var(--c-pub)','#E0218A').replace('var(--c-int)','#3D6FE0').replace('var(--c-msg)','#14936A').replace('var(--c-nav)','#9A93AB')}" stroke-width="${big?2.4:1.2}"><title>${mmss(e.ms)} · ${stripTags(evDesc(e))}</title></line>`}});
+  // assurdità dei post pubblicati
+  const yA=v=>H-8-(v/10)*44;out+=`<text x="${PL-6}" y="${H-30}" font-size="10.5" text-anchor="end" fill="#6F6782">assurdità</text><line x1="${PL}" x2="${W-PR}" y1="${yA(0)}" y2="${yA(0)}" stroke="#E6E0EF"/>`;
+  out+=R.pubs.map(p=>`<circle cx="${x(p.ms)}" cy="${yA(p.absurd)}" r="4.5" fill="#E0218A"><title>${mmss(p.ms)} · assurdità ${p.absurd}/10 · ${esc(nn(p.narr))}</title></circle>`).join('');
+  out+=R.world.filter(w=>w.type==='world_news'||w.type==='narrative_stage'||w.type==='factcheck_against_player').map(w=>`<line x1="${x(w.ms)}" x2="${x(w.ms)}" y1="0" y2="${H}" stroke="#D7263D" stroke-width="1" opacity=".25"/>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Attività del giocatore nel tempo">${out}</svg><p class="hint">Ogni trattino è un'azione (più lungo: pubblicazioni, risposte, commenti, messaggi). I punti in basso sono i post pubblicati, più in alto se più assurdi. Le linee rosse tenui sono gli avvenimenti.</p>`;
+}
+function stripTags(s){return String(s).replace(/<[^>]+>/g,'')}
+
+function rewindData(log,R){
+  const ev=R.ev,pubs=R.pubs,cnt=(arr,f)=>{const m={};for(const x of arr){const k=f(x);if(k!=null)m[k]=(m[k]||0)+1}return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const narrTop=cnt(pubs,p=>p.narr);
+  const viewNarr=cnt(ev.filter(e=>e.type==='view'&&e.post&&e.post.narr),e=>e.post.narr);
+  const fmtTop=cnt(pubs,p=>p.fmt);
+  const best=pubs.filter(p=>p.result).sort((a,b)=>b.result.reached-a.result.reached)[0]||null;
+  const slow=pubs.filter(p=>p.hesitationMs!=null).sort((a,b)=>b.hesitationMs-a.hesitationMs)[0]||null;
+  const absAvg=pubs.length?pubs.reduce((a,p)=>a+p.absurd,0)/pubs.length:0;
+  const ext=pubs.reduce((a,p)=>a+(p.moreExtreme||0),0),regen=pubs.reduce((a,p)=>a+(p.regenerations||0),0);
+  const resp=ev.filter(e=>e.type==='event_response');
+  const answered=resp.filter(e=>!e.ignored),ign=resp.filter(e=>e.ignored);
+  const latAvg=answered.length?answered.reduce((a,e)=>a+e.latencyMs,0)/answered.length:null;
+  const fastest=answered.slice().sort((a,b)=>a.latencyMs-b.latencyMs)[0]||null;
+  const afterPub=answered.filter(e=>e.action==='publish');
+  const dms=R.dmc.map(c=>{const rcv=ev.find(e=>e.type==='dm_received'&&e.dm===c.dm);return{from:rcv?rcv.from:c.dm,label:c.label,ms:c.sinceOpenMs}});
+  const moneyYes=dms.filter(d=>/accett|firma|affare|compra|lancia|vendi|chiedi il doppio|paga/i.test(d.label)).length;
+  const dwell=Object.entries(R.dwell).sort((a,b)=>b[1]-a[1]);const dwTot=dwell.reduce((a,x)=>a+x[1],0)||1;
+  const reacts=ev.filter(e=>e.type==='society_reaction');
+  const stages=ev.filter(e=>e.type==='narrative_stage');
+  const lastState=R.states.length?R.states[R.states.length-1].s:null;
+  const hours=ev.filter(e=>e.type==='session_start')[0];
+  // archetipo
+  let arch,archD;
+  if(!pubs.length){arch='Lo spettatore';archD='Hai guardato bruciare tutto senza accendere niente. Anche questo è un modo di partecipare.'}
+  else if(absAvg>=7||ext>=4){arch='L\'incendiario';archD='Ogni bozza era troppo poco. Hai premuto "più estremo" finché c\'era un pulsante.'}
+  else if(R.dmc.length&&moneyYes/R.dmc.length>.5){arch='Il mercenario';archD='Le storie erano un mezzo. Il fine arrivava in busta, in nero.'}
+  else if(fmtTop[0]&&/meme|slop/i.test(fmtTop[0][0])){arch='Il meme lord';archD='Era tutto ironico. Finché non lo era più, e nessuno se n\'è accorto, nemmeno tu.'}
+  else if(absAvg<=3.5){arch='Quello che fa solo domande';archD='Mai un\'affermazione, solo dubbi. I più difficili da smentire.'}
+  else if(slow&&slow.hesitationMs>40000){arch='Il complottista riluttante';archD='Esitavi. Poi pubblicavi lo stesso.'}
+  else {arch='Il professionista';archD='Bozze giuste, pubblico giusto, ritmo costante. L\'algoritmo ti adora.'}
+  return{narrTop,viewNarr,fmtTop,best,slow,absAvg,ext,regen,resp,answered,ign,latAvg,fastest,afterPub,dms,moneyYes,dwell,dwTot,reacts,stages,lastState,arch,archD,hours};
+}
+function rewindCards(log,R){
+  const D=rewindData(log,R),m=log.meta||{},C=[];
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  C.push({k:'intro',t:'Psyop Rewind',big:'@'+(m.player||'anonimo'),s:`${R.last<60000?Math.round(R.last/1000)+' secondi':Math.round(R.last/60000)+' minuti'} dentro la simulazione. ${R.actions.length} azioni. ${R.pubs.length} post.`});
+  if(D.narrTop.length)C.push({k:'narr',t:'La tua narrativa',big:nn(D.narrTop[0][0]),s:`L'hai spinta ${D.narrTop[0][1]} volt${D.narrTop[0][1]===1?'a':'e'}.`,list:D.narrTop.slice(0,5).map(([n,c],i)=>`${i+1}. ${nn(n)} · ${c}`)});
+  else if(D.viewNarr.length)C.push({k:'narr',t:'La storia che ti ha preso',big:nn(D.viewNarr[0][0]),s:`Non hai pubblicato, ma ti sei fermato su questa più di ogni altra.`});
+  if(D.best)C.push({k:'best',t:'Il tuo post più virale',big:fmt(D.best.result.reached)+' persone',s:`«${String(D.best.text||'').slice(0,140)}»`,foot:`${nn(D.best.narr)} · ${D.best.fmt}${D.best.result.removed?' · poi rimosso':''}`});
+  if(D.fmtTop.length)C.push({k:'style',t:'Il tuo stile',big:D.fmtTop[0][0],s:`Assurdità media ${D.absAvg.toFixed(1).replace('.',',')}/10. "Più estremo" premuto ${D.ext} volte, bozze rifatte ${D.regen} volte.`});
+  if(D.slow)C.push({k:'slow',t:'Il momento in cui hai esitato di più',big:secs(D.slow.hesitationMs),s:`Prima di pubblicare: «${String(D.slow.text||'').slice(0,130)}»`,foot:D.slow.deletedChars?`${D.slow.deletedChars} caratteri cancellati`:''});
+  if(D.resp.length)C.push({k:'world',t:'Come hai reagito al mondo',big:D.latAvg==null?'—':secs(D.latAvg),s:`tempo medio di risposta a un avvenimento. Ne hai ignorati ${D.ign.length} su ${D.resp.length}. Dopo ${D.afterPub.length} avveniment${D.afterPub.length===1?'o':'i'} la tua risposta è stata pubblicare.`,foot:D.fastest?`Il più veloce: ${secs(D.fastest.latencyMs)} dopo «${String(D.fastest.toLabel).slice(0,70)}»`:''});
+  if(D.reacts.length||D.stages.length)C.push({k:'society',t:'Cosa hai cambiato là fuori',big:`${D.reacts.length} reazioni`,s:`della società e ${D.stages.length} narrative salite di stadio.`,list:D.reacts.slice(0,4).map(e=>String(e.news).slice(0,90))});
+  if(D.dms.length)C.push({k:'dm',t:'Le tue scelte in privato',big:`${D.moneyYes} sì su ${D.dms.length}`,s:'alle offerte di soldi, contratti e favori.',list:D.dms.slice(0,5).map(d=>`${d.from}: «${d.label}»`)});
+  if(R.scrollMs)C.push({k:'scroll',t:'Il tuo pollice',big:R.scrollMs<60000?Math.round(R.scrollMs/1000)+' secondi':Math.round(R.scrollMs/60000)+' minuti',s:`passati a scrollare: il ${R.last?Math.round(R.scrollMs/R.last*100):0}% del tempo. Circa ${fmt(Math.round(R.scroll/700))} schermate, ${(R.scroll*0.00026).toFixed(1).replace('.',',')} metri di pollice.`});
+  if(D.dwell.length)C.push({k:'eyes',t:'Dove guardavi',big:pct(D.dwell[0][1],D.dwTot),s:`del tuo tempo di sosta è andato a: ${KINDS[D.dwell[0][0]]||D.dwell[0][0]}.`,list:D.dwell.slice(0,4).map(([k,v])=>`${KINDS[k]||k} · ${pct(v,D.dwTot)}`)});
+  C.push({k:'arch',t:'Il tuo profilo da complottista',big:D.arch,s:D.archD});
+  if(R.end)C.push({k:'end',t:'Come è finita',big:TEXT.ends[R.end.ending]?TEXT.ends[R.end.ending].h:R.end.ending,s:D.lastState?`Caos ${Math.round(D.lastState.chaos)} · Sospetto ${Math.round(D.lastState.sus)} · Credibilità ${Math.round(D.lastState.cred)} · ${fmt(D.lastState.followers)} follower`:''});
+  else C.push({k:'end',t:'Come è finita',big:'Non è finita',s:log.partial?'Hai chiuso la pagina prima di un finale.':'La sessione si è interrotta.'});
+  return C;
+}
+function rewindHTML(log,R){
+  const C=rewindCards(log,R);A.rewind=C;
+  return `<section class="card rw"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Psyop Rewind</h2><button class="btn" id="rwPlay">▶ Guarda come storia</button></div>
+   <p class="hint" style="margin:4px 0 12px">La sessione in ${C.length} schede, da mostrare o da salvare.</p>
+   <div class="rwgrid">${C.map((c,i)=>rwCard(c,i)).join('')}</div></section>`;
+}
+function rwCard(c,i){
+  return `<article class="rwc rw-${c.k}" style="--d:${i*60}ms"><small>${esc(c.t)}</small><b>${esc(c.big)}</b><p>${esc(c.s||'')}</p>${c.list?`<ul>${c.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.foot?`<em>${esc(c.foot)}</em>`:''}</article>`;
+}
+function bindRewind(log,R){
+  const b=$('#rwPlay');if(!b)return;
+  b.onclick=()=>{
+    const C=A.rewind||[];let i=0,tm=null;
+    const ov=document.createElement('div');ov.className='rwstory';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Psyop Rewind');
+    const draw=()=>{clearTimeout(tm);ov.innerHTML=`<div class="rwbars">${C.map((_,j)=>`<i class="${j<i?'done':j===i?'on':''}"></i>`).join('')}</div><button class="rwx" aria-label="Chiudi">×</button><div class="rwslide">${rwCard(C[i],0)}</div><button class="rwprev" aria-label="Indietro"></button><button class="rwnext" aria-label="Avanti"></button>`;
+      ov.querySelector('.rwx').onclick=close;ov.querySelector('.rwprev').onclick=()=>{if(i>0){i--;draw()}};ov.querySelector('.rwnext').onclick=next;
+      tm=setTimeout(next,6000)};
+    const next=()=>{if(i<C.length-1){i++;draw()}else close()};
+    const key=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i>0){i--;draw()}};
+    const close=()=>{clearTimeout(tm);removeEventListener('keydown',key);ov.remove()};
+    addEventListener('keydown',key);document.body.append(ov);draw();
   };
 }
 
