@@ -1134,7 +1134,7 @@ const TEXT_DEFAULT={
  },
   forum:{
    _note:["Citazioni dirette dai forum (4chan, board worksafe; Lemmy; Reddit con credenziali), cercate dal Worker con queste parole chiave in inglese. Le citazioni restano in lingua originale e così come sono, insulti e minacce compresi (nel log sono segnalati). Vengono scartati solo i post con dati personali."],
-   boards:["pol","x","news","sci","ck","tv"],
+   boards:["pol","x","tv","his","k","int","news","sci"],
    keywords:{
     cantina:["pizzagate","pizza basement","comet ping pong","cheese pizza"],
     collaboratore:["seth rich","arkancide","suicided","clinton body count"],
@@ -1772,7 +1772,7 @@ function forumPost(){
   const ids=Object.keys(FORUM.q).filter(k=>FORUM.q[k].length);if(!ids.length)return npcNarr();
   // di preferenza sulle narrative più diffuse
   const w=ids.map(id=>{const k=NARR().findIndex(n=>n.id===id);return[id,k>=0?.2+S.adopt[k]*10+S.stage[k]:0.1]});
-  const id=wpick(w),arr=FORUM.q[id],it=arr.splice(Math.floor(Math.random()*arr.length),1)[0];arr.push(it);// in fondo, così ruota
+  const id=wpick(w),arr=FORUM.q[id],it=arr.splice(Math.floor(Math.random()*arr.length),1)[0];// ogni citazione compare una volta sola
   const k=NARR().findIndex(n=>n.id===id);
   const a=reg({name:it.name||TEXT.forum.author||'Anonymous',handle:(it.handle||'anon'+String(it.no||ri(1e5,9e5)).slice(-6)),type:'edge',bio:pick(['lurker','anon','non sono un bot','notice things','it\'s over','wake up']),followers:0,following:0,verified:false,seed:ri(1,1e9)});
   const p=newPost({author:a,kind:'narr',narrIdx:k>=0?k:null,stage:k>=0?S.stage[k]:0,a:6,text:it.text,time:it.time||pick(['1 h','5 h','ieri','2 g'])});
