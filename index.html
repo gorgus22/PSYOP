@@ -1736,7 +1736,7 @@ function npcNarr(person,forceK){
   let cl=claimFor(k,st);const vv=TEXT.voices&&TEXT.voices[NARR()[k].id];if(vv&&vv.length&&S.stage[k]>=1&&chance(.3)&&(!person||person.type!=='bot'))cl=fill(pick(vv));
   else if(st<=2&&chance(.07)){const h=trendLine('hook');if(h)cl=h+' '+cl}
   p.text=chaosify(voice(a.type,cl),a.type);p.tag=chance(.08)&&trendHash()||pick(NARR()[k].tags);
-  if(chance(.5)){const real=mediaFor(p.narr,st,null);if(real)p.media=real;else if(chance(.5))p.media={kind:pick(MEDIA_K[p.narr]||['chat']),seed:ri(1,1e9),video:chance(.3),k}}
+  if(chance(.5)){const real=mediaFor(p.narr,st,null);if(real)p.media=real;else if(chance(.06))p.media={kind:pick(MEDIA_K[p.narr]||['chat']),seed:ri(1,1e9),video:chance(.3),k}}
   counts(p,ri(300,4000)*(1+st)*(1+S.adopt[k]*12));
   const m=S.mod.judge({out:p.a/10,rep:S.adopt[k]<.1?.05:.02,lex:analyzeText(p.text).lex,ver:a.verified,paid:false},true);
   if(m.removed)p.removed=true;
@@ -1751,14 +1751,14 @@ function npcNormal(person){
   else text=fill(pick(TEXT.normal));
   let tmed=null;if(chance(.08)){const t=trendLine('normal');if(t){text=t;if(chance(.6))tmed=webTrendMedia(t)}}
   const p=newPost({author:a,kind:'normal',text:voice(a.type==='bot'?'normie':a.type,text),near:a.agent!=null&&!!S.pop.fol[a.agent]});
-  if(tmed)p.media=tmed;else if(chance(.18))p.media={kind:pick(['food','sky']),seed:ri(1,1e9),video:false};
+  if(tmed)p.media=tmed;else if(chance(.03))p.media={kind:pick(['food','sky']),seed:ri(1,1e9),video:false};
   return counts(p,ri(80,3000));
 }
 function npcMeme(){
   const ag=S.pop.members[6][Math.floor(Math.random()*S.pop.members[6].length)],a=agentPerson(ag);
   const tm=chance(.12)&&trendLine('meme');
   const p=newPost({author:a,kind:'meme',a:2,text:tm||fill(pick(TEXT.memes)).replace(/\{narr\}/g,NARR()[topNarr()].name.toLowerCase())});
-  {const m=chance(.5)&&webMediaFor(NARR()[topNarr()].id,0,'meme');if(m&&m.grp==='meme')p.media=m;else if(chance(.5))p.media={kind:'meme',seed:ri(1,1e9),video:false}}return counts(p,ri(2000,40000));
+  {const m=chance(.5)&&webMediaFor(NARR()[topNarr()].id,0,'meme');if(m&&m.grp==='meme')p.media=m;else if(chance(.08))p.media={kind:'meme',seed:ri(1,1e9),video:false}}return counts(p,ri(2000,40000));
 }
 function polPost(pi){
   const ms=maxStage(),i=pi!=null?pi:ri(0,TEXT.parties.length-1),k=topNarr(),pid_=TEXT.parties[i].id;
@@ -1766,7 +1766,7 @@ function polPost(pi){
   const p=newPost({author:ACC.pol[i],kind:'pol',a:4+ms,text:fill(lines[clamp(ms,0,lines.length-1)]).replace(/\{narr\}/g,NARR()[k].name.toLowerCase())});
   return counts(p,ri(1e5,9e5)*(1+ms));
 }
-function newsPost(text,dark){const o=pick([ACC.ansia,ACC.tg,ACC.quot]);const p=newPost({author:o,kind:'news',dark:!!dark,text,time:'adesso',a:dark?5:3});const wm=webTrendMedia(text)||(chance(.55)&&webMedia('_news'));if(wm&&chance(.8))p.media=wm;else if(chance(.7))p.media={kind:'news',seed:ri(1,1e9),video:chance(.5),head:text};return counts(p,ri(5e4,6e5))}
+function newsPost(text,dark){const o=pick([ACC.ansia,ACC.tg,ACC.quot]);const p=newPost({author:o,kind:'news',dark:!!dark,text,time:'adesso',a:dark?5:3});const wm=webTrendMedia(text)||(chance(.55)&&webMedia('_news'));if(wm&&chance(.8))p.media=wm;else if(chance(.05))p.media={kind:'news',seed:ri(1,1e9),video:chance(.5),head:text};return counts(p,ri(5e4,6e5))}
 /* citazione diretta da un forum (4chan, Lemmy, Reddit), in lingua originale, con la fonte */
 function forumPost(){
   const ids=Object.keys(FORUM.q).filter(k=>FORUM.q[k].length);if(!ids.length)return npcNarr();
