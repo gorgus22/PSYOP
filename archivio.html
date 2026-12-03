@@ -1410,7 +1410,7 @@ function renderAggregate(logs){
   // citazioni violente: cosa fa il giocatore dopo
   const fq=all(x=>x.R.ev.filter(e=>e.type==='forum_quote'));
   const results=all(x=>x.R.ev.filter(e=>e.type==='post_result'));
-  el.innerHTML=`<section class="card agg"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Media di tutte le sessioni</h2><div class="row"><button class="btn ghost" id="aggJson">Scarica media (JSON)</button><button class="btn ghost" id="aggCsv">Scarica CSV riassuntivo</button></div></div>
+  el.innerHTML=`<section class="card agg"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Media di tutte le sessioni</h2><div class="row"><button class="btn ghost" id="aggJson">Scarica media (JSON)</button><button class="btn ghost" id="aggMeanCsv">Scarica media (CSV)</button><button class="btn ghost" id="aggCsv">Scarica CSV riassuntivo</button></div></div>
    <p class="hint" style="margin:6px 0 12px">${n} sessioni · ${S.filter(x=>x.R.end).length} con un finale · ${S.filter(x=>x.lg.partial).length} interrotte</p>
    <div class="kpis">
     <div class="kpi"><b class="num">${mmss(avg(durs)||0)}</b><small>Durata media</small></div>
@@ -1449,15 +1449,39 @@ function renderAggregate(logs){
    <p>${fq.length} citazioni mostrate, ${fq.filter(e=>e.violent).length} con minacce, ${fq.filter(e=>e.insult).length} con insulti.</p>
   </section>
   <section class="card agg deep"><h2>Comportamento approfondito: media di tutte le sessioni</h2><p class="hint" style="margin:4px 0 12px">Ricavato solo dalle azioni dei giocatori. ${deeps.length} sessioni.</p>${deepAggHTML(G)}</section>`;
-  $('#aggJson').onclick=()=>{
-    const out={generato:new Date().toISOString(),sessioni:S.length,
+  const buildAgg=()=>({generato:new Date().toISOString(),sessioni:S.length,
       media:{durataMediaMs:avg(durs),postPerSessione:avg(S.map(x=>x.R.pubs.length)),assurditaMedia:avg(pubs.map(p=>p.absurd)),esitazioneMediaMs:avg(pubs.map(p=>p.hesitationMs).filter(v=>v!=null)),
         piuEstremoPerPost:avg(pubs.map(p=>p.moreExtreme||0)),scrollMedioMs:avg(scroll),rispostaMediaAvvenimentiMs:avg(answered.map(e=>e.latencyMs)),avvenimentiIgnorati:resp.length?resp.filter(e=>e.ignored).length/resp.length:null,
         finali:Object.fromEntries(ends),profili:Object.fromEntries(arch),narrative:Object.fromEntries(narr),formati:Object.fromEntries(fmts),pubblico:Object.fromEntries(targets),dispositivi:Object.fromEntries(dev),
         carteEvento:cards,citazioniForum:{mostrate:fq.length,minacce:fq.filter(e=>e.violent).length,insulti:fq.filter(e=>e.insult).length}},
       comportamento:G,
-      perSessione:S.map(x=>x.sum).filter(Boolean)};
-    download('psyop-media-tutte-le-sessioni.json',JSON.stringify(out,null,1),'application/json');
+      perSessione:S.map(x=>x.sum).filter(Boolean)});
+  $('#aggJson').onclick=()=>download('psyop-media-tutte-le-sessioni.json',JSON.stringify(buildAgg(),null,1),'application/json');
+  // CSV con la sola media totale: una riga per dato (sezione, dato, valore, unità)
+  const PCT=/^(sceglieLa|quota|annunciCon|sessioni[A-Z]|fedelta|clicSuAnnunci|ricambia|abbandonati|sfideRivaleVinte|avvenimentiIgnorati)/;
+  $('#aggMeanCsv').onclick=()=>{
+    const o=buildAgg(),rows=[['sezione','dato','valore','unità']];
+    o.media.avvenimentiIgnorati=o.media.avvenimentiIgnorati!=null?o.media.avvenimentiIgnorati*100:null;
+    const fmtV=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v==null?'':String(v);
+    const flat=(obj,sec,pre)=>{for(const [k,v] of Object.entries(obj||{})){const key=pre?pre+' · '+k:k;
+      if(v&&typeof v==='object'&&!Array.isArray(v))flat(v,sec,key);
+      else if(Array.isArray(v))rows.push([sec,key,v.map(x=>typeof x==='object'?JSON.stringify(x):x).join(' | '),'']);
+      else{let val=v,unit='';const last=String(k);
+        const isMs=/Ms$|Xms$/.test(last)||/^(esitazione|primaAzione|sosta|tempoPer|apertura)/.test(last)||/^(durataMedia|sostaPer)/.test(pre||'');
+        if(isMs){if(typeof v==='number')val=v/1000;unit='secondi'}
+        else if(PCT.test(last))unit='%';
+        else if(/^minuto/.test(last))unit='minuti';
+        else if(/velocita/i.test(last))unit='pixel al secondo';
+        rows.push([sec,key,fmtV(val),unit])}}};
+    rows.push(['generale','sessioni',o.sessioni]);
+    flat(o.media,'media');
+    for(const [sec,v] of Object.entries(o.comportamento||{}))if(sec!=='sessioni')flat(v,'comportamento · '+sec);
+    // nomi leggibili per narrative, finali e pubblico
+    const NM=k=>NAMES[k]||(TEXT.ends[k]&&TEXT.ends[k].h)||COMM[k]||k;
+    // nomi leggibili: "durataMediaMs" → "durata media"
+    const words=k=>NAMES[k]||(TEXT.ends[k]&&TEXT.ends[k].h)||COMM[k]||String(k).replace(/X?[Mm]s$/,k=>k[0]==='X'?'X':'').replace(/([A-Z])([A-Z][a-zà-ù])/g,'$1 $2').replace(/([a-zà-ù])([A-Z])/g,'$1 $2').replace(/All /,"all'").toLowerCase().replace(/^piu /,'più ').replace(/ piu /g,' più ').replace(/assurdita/g,'assurdità').replace(/velocita/g,'velocità').replace(/fedelta/g,'fedeltà').replace(/meta\b/g,'metà').replace(/pubblicita/g,'pubblicità').replace(/ da se$/,' da sé').replace(/dall alleato/,"dall'alleato").replace(/dopo la x$/,'dopo che compare la ×');
+    for(const r of rows.slice(1)){r[0]=String(r[0]).split(' · ').map(words).join(' · ');r[1]=String(r[1]).split(' · ').map(words).join(' · ')}
+    download('psyop-media-totale.csv','\ufeff'+rows.map(r=>r.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv');
   };
   $('#aggCsv').onclick=()=>{
     const rows=[['codice','giocatore','dispositivo','durata_s','finale','post','assurdita_media','decisione_media_s','piu_estremo','scroll_s','risposta_media_s','avvenimenti_ignorati','profilo']];
